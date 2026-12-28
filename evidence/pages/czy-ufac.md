@@ -11,7 +11,7 @@ sidebar_position: 4
   import { kolory, zl } from '../../components/fmt.js';
 </script>
 
-<div class="hero">
+<div class="head">
   <div class="eyebrow">Wiarygodność</div>
   <h1>Różnice między kanałami to nie przypadek, a panele sieci liczą więcej pobrań niż my</h1>
   <p>Każda z 6 par kanałów różni się odsetkiem wracających istotnie statystycznie, a ceny wracającego też się nie pokrywają (tabela niżej). To nie dowodzi, że różnicę wywołała sama reklama: kanały docierają do różnych ludzi.</p>
@@ -29,7 +29,7 @@ from dane.testy where porownanie='kanały, cały rok' and A<>'Samsung Ads' and B
 
 <div class="two">
   <div class="card"><h3>Ile razy więcej pobrań liczy sieć</h3><p class="sub">Dlatego nie oceniamy kampanii z paneli sieci.</p><Ranking data={sieci} name=kanal value=krotnosc note=opis format=num digits={2} colorBy=kanal /></div>
-  <div class="card"><h3>Różnica w odsetku wracających</h3><p class="sub">W punktach procentowych. Test dwóch proporcji z poprawką Holma.</p><Ranking data={pary} value=roznica note=opis format=num digits={1} color="#5b4be0" /></div>
+  <div class="card"><h3>Różnica w odsetku wracających</h3><p class="sub">W punktach procentowych. Test dwóch proporcji z poprawką Holma.</p><Ranking data={pary} value=roznica note=opis format=num digits={1} color="#2e325b" /></div>
 </div>
 
 ```sql przedzial_kanaly

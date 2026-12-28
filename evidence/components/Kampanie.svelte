@@ -27,16 +27,16 @@
 	.wrap{overflow-x:auto}
 	table{width:100%;border-collapse:collapse;font-size:14px;margin:0}
 	th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-	td{padding:11px 10px;border-bottom:1px solid #f0f1f4;white-space:nowrap;font-variant-numeric:tabular-nums}
-	tbody tr:hover{background:#f7f9ff}
+	td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+	tbody tr:hover{background:#f8f9ff}
 	.r{text-align:right}
 	.dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:8px}
 	.barcell{display:flex;gap:10px;align-items:center;min-width:220px}
-	.track{flex:1;height:10px;background:#f1f2f6;border-radius:99px;overflow:hidden}
+	.track{flex:1;height:10px;background:#f0f2ff;border-radius:99px;overflow:hidden}
 	.bar{height:100%;border-radius:99px}
 	.chip{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
-	.Dołóż{color:#0a7d4b;background:#e2f6ec}
-	.Trzymaj{color:#1d5fb8;background:#e6f0fd}
+	.Dołóż{color:#00702d;background:#dcf8e6}
+	.Trzymaj{color:#1f6f6f;background:#e2f4f4}
 	.Sprawdź{color:#8a5a00;background:#fdf1d8}
-	.Ogranicz{color:#b3261e;background:#fce8e6}
+	.Ogranicz{color:#c00032;background:#ffe3ea}
 </style>

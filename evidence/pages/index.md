@@ -10,7 +10,7 @@ sidebar_position: 1
   import { kolory, zl } from '../components/fmt.js';
 </script>
 
-<div class="hero">
+<div class="head">
   <div class="eyebrow">Reklamy aplikacji · styczeń–listopad 2026</div>
   <h1>Tanie pobranie to nie to samo co wartościowy użytkownik</h1>
   <p>Liczy się cena wracającego: ile płacimy za osobę, która między 2. a 7. dniem od instalacji czegoś szuka lub otwiera treść. Im niżej, tym lepiej.</p>

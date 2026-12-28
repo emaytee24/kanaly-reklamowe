@@ -22,8 +22,8 @@
 	.row{display:grid;grid-template-columns:minmax(130px,230px) 1fr 140px;gap:14px;align-items:center;min-height:34px}
 	.name{font-size:14px;font-weight:600}
 	.plot{position:relative;height:34px}
-	i{position:absolute;top:0;bottom:0;width:1px;background:#eef0f4}
-	span{position:absolute;top:11px;height:12px;min-width:10px;border-radius:99px;background:#5b4be0;box-shadow:0 0 0 2px #fff}
+	i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+	span{position:absolute;top:11px;height:12px;min-width:10px;border-radius:99px;background:#2e325b;box-shadow:0 0 0 2px #fff}
 	.val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
 	.axis{min-height:20px}.axis .plot{height:20px}
 	b{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:400;color:var(--mute);white-space:nowrap}

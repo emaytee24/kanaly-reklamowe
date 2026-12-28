@@ -326,33 +326,59 @@
 	}
 }
 
-:root{--ink:#14161c;--mute:#6b7180;--card:#ffffff;--line:#e8e9ee;--bg:#f5f6f9}
-body{background:var(--bg)!important;color:var(--ink)}
-main article, article{max-width:1200px}
-.hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 38px;margin:8px 0 22px;color:#fff;
- background:radial-gradient(900px 300px at 85% -20%,#4f7cff 0%,transparent 60%),radial-gradient(600px 260px at 0% 120%,#00b894 0%,transparent 55%),#111527}
-.hero .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:10px}
-.hero h1{color:#fff!important;font-size:34px;line-height:1.15;margin:0 0 10px;font-weight:750;letter-spacing:-.02em}
-.hero p{color:rgba(255,255,255,.82);font-size:15px;max-width:760px;margin:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0 22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(20,22,28,.04),0 8px 24px -16px rgba(20,22,28,.18);margin:0 0 18px}
-.card h3{margin:0 0 2px;font-size:17px;font-weight:700}
-.card .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+/* Styl: jasny "bento", duże zaokrąglenia, jeden mocny akcent (granat), kolory i czcionki marki */
+:root{--ink:#000218;--navy:#000218;--indigo:#2e325b;--mute:#6b7089;--line:#e6e8f5;--bg:#f0f2ff;--card:#fff;
+ --red:#f5003f;--teal:#72c6c6;--green:#00c44e;
+ --text:'Manrope',system-ui,sans-serif;--head:'Sofia Sans',system-ui,sans-serif}
+html,body{background:var(--bg)!important}
+body,body *{font-family:var(--text)}
+body{color:var(--ink)}
+h1,h2,h3,h1 *,h2 *,h3 *{font-family:var(--head)!important}
+
+.side{position:fixed;left:18px;top:18px;bottom:18px;width:232px;background:var(--card);border-radius:28px;padding:26px 16px;display:flex;flex-direction:column;z-index:20;box-shadow:0 20px 40px -30px rgba(46,50,91,.35)}
+.brand{font:900 21px/1.05 var(--head)!important;text-transform:uppercase;padding:0 10px 22px}
+.dots{display:flex;gap:6px;margin-bottom:12px}
+.dots i{width:12px;height:12px;border-radius:99px;display:block}
+.dots i:nth-child(1){background:var(--teal)}.dots i:nth-child(2){background:var(--green)}.dots i:nth-child(3){background:var(--red)}
+.side nav{display:flex;flex-direction:column;gap:6px}
+.side nav a{display:block;padding:12px 16px;border-radius:14px;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.side nav a:hover{background:var(--bg);color:var(--ink)}
+.side nav a.on{background:var(--navy);color:#fff;box-shadow:0 10px 20px -12px rgba(0,2,24,.6)}
+.side .foot{margin-top:auto;padding:14px;border-radius:18px;background:var(--bg);font-size:12px;line-height:1.55;color:var(--mute)}
+.side .foot b{display:block;color:var(--ink);font-size:13px}
+.shell{margin-left:268px}
+.shell main{padding-top:8px}
+@media(max-width:900px){
+ .side{position:static;width:auto;margin:10px;padding:16px 12px;border-radius:22px}
+ .brand{padding:0 6px 12px}.side nav{flex-direction:row;overflow-x:auto}.side .foot{display:none}
+ .shell{margin-left:0}
+}
+
+.head{margin:6px 0 22px}
+.head .eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.head h1{font-size:40px!important;line-height:1.05;font-weight:900;margin:8px 0 10px;letter-spacing:-.005em;max-width:900px;color:var(--navy)!important}
+.head p{font-size:15px;line-height:1.65;color:var(--mute);max-width:780px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:14px 0 20px}
+.kpis>*{margin:0!important}
+.card{background:var(--card);border-radius:24px;padding:26px 28px;margin:0 0 18px;box-shadow:0 20px 40px -32px rgba(46,50,91,.45)}
+.card h3{font-size:22px!important;font-weight:800;margin:0 0 4px}
+.card .sub{color:var(--mute);font-size:13px;line-height:1.6;margin:0 0 16px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
 .two>.card{margin:0 0 18px}
-
-.capitalize{text-transform:none!important}
-
 article ul{list-style:disc;padding-left:20px}
 article ol{list-style:decimal;padding-left:20px}
+article li{font-size:14px;line-height:1.7;margin:4px 0}
+@media(max-width:640px){.head h1{font-size:30px!important}.card{padding:20px 18px}}
 
-@media(max-width:640px){.hero{padding:22px 20px}.hero h1{font-size:25px}}
-
-.kpis>*{margin:0!important}
-
-aside a.sticky{position:static;background:transparent;box-shadow:none;font-weight:400;color:var(--mute)}
-aside a[href]{padding:6px 10px;border-radius:10px}
-html[data-strona="start"] aside a[href="/kanaly-reklamowe/"],
-html[data-strona="gdzie-dolozyc"] aside a[href$="/gdzie-dolozyc"],
-html[data-strona="trend"] aside a[href$="/trend"],
-html[data-strona="czy-ufac"] aside a[href$="/czy-ufac"]{background:#fff;color:#257de0!important;font-weight:700;box-shadow:0 4px 14px -8px rgba(20,22,28,.35)}
+/* Typografia: hierarchia rozmiarem (inspiracja: Paula Scher) — bardzo duże wąskie nagłówki, spokojna reszta */
+:root{--mute:#4b5070;--display:'Sofia Sans Extra Condensed','Sofia Sans',sans-serif}
+.head{margin:4px 0 26px;border-bottom:4px solid var(--navy);padding-bottom:20px}
+.head h1,.head h1 *{font-family:var(--display)!important}
+.head h1{font-size:clamp(46px,6.4vw,82px)!important;line-height:.94;text-transform:uppercase;letter-spacing:.002em;max-width:1000px;text-wrap:balance;margin:12px 0 14px}
+.head p{font-size:16px;font-weight:500;color:var(--ink);max-width:62ch}
+.head .eyebrow{color:var(--mute)}
+.card h3{font-size:30px!important;line-height:1.02;text-transform:uppercase;font-family:var(--display)!important;margin-bottom:8px}
+.card .sub{font-size:13.5px;max-width:80ch}
+.brand{font-family:var(--display)!important;font-size:34px!important;line-height:.92}
+@media(min-width:1100px){.kpis{grid-template-columns:2fr repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.head h1{font-size:44px!important}}

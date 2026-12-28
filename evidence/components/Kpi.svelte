@@ -5,16 +5,20 @@
 </script>
 
 <div class="kpi" class:hero>
+	{#if hero}<div class="dots"><i /><i /><i /></div>{/if}
 	<div class="l">{label}</div>
 	<div class="v">{tekst}</div>
-	<div class="n">{note}</div>
+	{#if note}<div class="n">{note}</div>{/if}
 </div>
 
 <style>
-	.kpi{height:100%;box-sizing:border-box;margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px -18px rgba(20,22,28,.25)}
-	.kpi.hero{background:linear-gradient(135deg,#257de0,#5b4be0);border-color:transparent;color:#fff}
-	.l{font-size:13px;color:var(--mute);font-weight:600}
-	.v{font-size:30px;font-weight:750;letter-spacing:-.02em;margin:4px 0 2px;white-space:nowrap}
-	.n{font-size:12px;color:var(--mute)}
-	.hero .l,.hero .n{color:rgba(255,255,255,.8)}
+	.kpi{height:100%;box-sizing:border-box;background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:0 20px 40px -32px rgba(46,50,91,.45);display:flex;flex-direction:column;justify-content:flex-end;min-height:148px}
+	.kpi.hero{background:var(--navy);color:#fff;box-shadow:0 22px 34px -22px rgba(0,2,24,.75)}
+	.l{font-size:13px;color:var(--mute);font-weight:700}
+	.v{font-family:var(--display)!important;font-weight:900;font-size:clamp(30px,2.7vw,40px);line-height:1;white-space:nowrap;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+	.hero .v{font-size:clamp(64px,7vw,92px);line-height:.9}
+	.n{align-self:flex-start;font-size:11px;font-weight:700;color:var(--mute);background:var(--bg);border-radius:99px;padding:3px 10px;line-height:1.5}
+	.hero .l{color:#b9bdd6}
+	.hero .n{background:rgba(255,255,255,.12);color:#fff}
+	.hero .dots{margin-bottom:auto}
 </style>

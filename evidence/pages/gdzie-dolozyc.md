@@ -10,7 +10,7 @@ sidebar_position: 2
   import { kolory, zl } from '../../components/fmt.js';
 </script>
 
-<div class="hero">
+<div class="head">
   <div class="eyebrow">Rekomendacja</div>
   <h1>Przenieść pieniądze z dwóch słabych kampanii: o 7–13% więcej wracających z reklam</h1>
   <p>„TikTok, Android” i „Meta, Android Advantage” dostały w roku 102 tys. zł (13% budżetu), w listopadzie 17 tys. zł. To szacunek, nie obietnica.</p>
@@ -46,7 +46,7 @@ from dane.scenariusz order by dodatkowi_netto desc
 <div class="card">
   <h3>Dokąd przenieść 102 tys. zł?</h3>
   <p class="sub">Dodatkowi wracający w skali roku, po odjęciu utraconych, przy założeniu, że każda kolejna złotówka działa słabiej. Budżety rosną tu mocno, więc to orientacja, nie prognoza.</p>
-  <Ranking data={scenariusz} value=dodatkowi_netto note=opis format=num digits={0} color="#00b894" />
+  <Ranking data={scenariusz} value=dodatkowi_netto note=opis format=num digits={0} color="#4a55d6" />
 </div>
 
 <div class="card">

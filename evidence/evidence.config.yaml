@@ -4,7 +4,7 @@ appearance:
 theme:
   colorPalettes:
     kanaly:
-      light: ["#257de0", "#f47230", "#00b894", "#f2a600"]
+      light: ["#4a55d6", "#1fa8a8", "#a45ad6", "#e08a00"]
       dark: ["#338ced", "#e76624", "#00a888", "#d28e05"]
 plugins:
   components:
