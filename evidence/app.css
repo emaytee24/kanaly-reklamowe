@@ -349,3 +349,7 @@ article ol{list-style:decimal;padding-left:20px}
 @media(max-width:640px){.hero{padding:22px 20px}.hero h1{font-size:25px}}
 
 .kpis>*{margin:0!important}
+
+aside a.sticky{position:static;background:transparent;box-shadow:none;font-weight:400;color:var(--mute)}
+aside a[href]{padding:6px 10px;border-radius:10px}
+aside a.tu{background:#fff;color:#257de0!important;font-weight:700;box-shadow:0 4px 14px -8px rgba(20,22,28,.35)}
