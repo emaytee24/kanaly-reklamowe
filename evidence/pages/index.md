@@ -53,7 +53,7 @@ from dane.dzienne where month(data::date) between ${inputs.od.value} and ${input
 <div class="kpis">
   <Kpi hero label="Cena wracającego" value={suma[0]?.cena} format=zl digits={2} note="najważniejsza liczba" />
   <Kpi label="Wydatki" value={suma[0]?.koszt} format=zl note="na reklamy" />
-  <Kpi label="Pobrania" value={suma[0]?.pobrania} note="bez filtra kanału: też te bez reklamy" />
+  <Kpi label="Pobrania" value={suma[0]?.pobrania} note="razem z bezpłatnymi" />
   <Kpi label="Cena pobrania" value={suma[0]?.cena_pobrania} format=zl digits={2} note="tylko płatne" />
   <Kpi label="Wraca" value={suma[0]?.wraca} format=pct note="z płatnych pobrań" />
 </div>
