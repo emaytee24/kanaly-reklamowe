@@ -7,6 +7,7 @@ sidebar_position: 2
   import Kpi from '../../components/Kpi.svelte';
   import Ranking from '../../components/Ranking.svelte';
   import Kampanie from '../../components/Kampanie.svelte';
+  import Tysiac from '../../components/Tysiac.svelte';
   import { kolory, zl } from '../../components/fmt.js';
 </script>
 
@@ -15,6 +16,15 @@ sidebar_position: 2
   <h1>Przenieść pieniądze z dwóch słabych kampanii: o 7–13% więcej wracających z reklam</h1>
   <p>„TikTok, Android” i „Meta, Android Advantage” dostały w roku 102 tys. zł (13% budżetu), w listopadzie 17 tys. zł. To szacunek, nie obietnica.</p>
 </div>
+
+```sql tysiac
+select case when kampania in ('TikTok, Android','Meta, Android „Advantage”') then 'Zabrać' else 'Dołożyć' end ruch, kampania,
+  (sum(koszt)/sum(pobrania_platne)) / (sum(wracajacy_platne)/sum(oceniani_platne)) cena
+from dane.dzienne where kampania in ('TikTok, Android','Meta, Android „Advantage”','Google, Android (instalacje)','Meta, iPhone „Advantage”')
+group by 1,2 order by cena desc
+```
+
+<Tysiac data={tysiac} />
 
 ```sql platformy
 select kanal || ' · ' || case telefon when 'iOS' then 'iPhone' else telefon end nazwa, kanal, (sum(koszt)/nullif(sum(pobrania_platne),0)) / nullif(sum(wracajacy_platne)/nullif(sum(oceniani_platne),0),0) cena

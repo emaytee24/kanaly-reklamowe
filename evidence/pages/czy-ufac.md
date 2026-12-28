@@ -6,6 +6,7 @@ sidebar_position: 4
 <script>
   import Kpi from '../../components/Kpi.svelte';
   import Ranking from '../../components/Ranking.svelte';
+  import Sieci from '../../components/Sieci.svelte';
   import Przedzial from '../../components/Przedzial.svelte';
   import Kampanie from '../../components/Kampanie.svelte';
   import { kolory, zl } from '../../components/fmt.js';
@@ -27,10 +28,13 @@ select A || ' i ' || B nazwa, abs(roznica_pp) roznica, 'istotne' opis
 from dane.testy where porownanie='kanały, cały rok' and A<>'Samsung Ads' and B<>'Samsung Ads' order by roznica desc
 ```
 
-<div class="two">
-  <div class="card"><h3>Ile razy więcej pobrań liczy sieć</h3><p class="sub">Dlatego nie oceniamy kampanii z paneli sieci.</p><Ranking data={sieci} name=kanal value=krotnosc note=opis format=num digits={2} colorBy=kanal /></div>
-  <div class="card"><h3>Różnica w odsetku wracających</h3><p class="sub">W punktach procentowych. Test dwóch proporcji z poprawką Holma.</p><Ranking data={pary} value=roznica note=opis format=num digits={1} color="#2e325b" /></div>
+<div class="card">
+  <h3>Na każde 10 osób, które widzimy my, TikTok zgłasza 38</h3>
+  <p class="sub">Granatowe: pobrania z naszego narzędzia. Czerwone: nadwyżka z panelu sieci. Dlatego nie oceniamy kampanii z paneli sieci.</p>
+  <Sieci data={sieci} />
 </div>
+
+<div class="card"><h3>Różnica w odsetku wracających</h3><p class="sub">W punktach procentowych. Test dwóch proporcji z poprawką Holma.</p><Ranking data={pary} value=roznica note=opis format=num digits={1} best={false} /></div>
 
 ```sql przedzial_kanaly
 select kanal nazwa, "od" dolna, "do" gorna, 327 dni from dane.przedzial_kanaly where kanal not like '%minus%' order by dolna

@@ -6,9 +6,16 @@ sidebar_position: 3
 
 <div class="head">
   <div class="eyebrow">Zmiany w czasie</div>
-  <h1>Wydajemy 2,4 razy więcej, a cena wracającego się nie pogorszyła</h1>
-  <p>Wydatki wzrosły z 51 tys. zł w styczniu do 120 tys. zł w listopadzie. Udział Google spadł z 49% do 26%, TikTok (od marca) doszedł do 20%, Meta urosła z 34% do 40%.</p>
+  <h1>Wydajemy 2,4 razy więcej, a wracający zdrożał tylko o 11%</h1>
+  <p>Styczeń → listopad: wydatki z 51 do 120 tys. zł, cena wracającego z 10,35 do 11,45 zł (najwyżej 12,03 zł latem). Udział Google spadł z 49% do 26%, TikTok (od marca) doszedł do 20%, Meta urosła z 34% do 40%.</p>
 </div>
+
+```sql rok
+select month(data::date) nr, sum(koszt) koszt, (sum(koszt)/sum(pobrania_platne)) / (sum(wracajacy_platne)/sum(oceniani_platne)) cena
+from dane.dzienne where kanal not in ('Organic','Samsung Ads') group by 1 order by 1
+```
+
+<RokObraz data={rok} />
 
 <Dropdown name=telefon_trend title="Telefon" defaultValue="%">
   <DropdownOption value="%" valueLabel="wszystkie" />
@@ -23,6 +30,7 @@ from dane.dzienne where kanal not in ('Organic','Samsung Ads') and telefon like 
 
 <script>
   import { kolory } from '../../components/fmt.js';
+  import RokObraz from '../../components/RokObraz.svelte';
   const MIES = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis'];
   const KANALY = ['Meta Ads','Google Ads','Apple Ads','TikTok Ads'];
   const liczba = (v, d=0) => v == null ? '–' : Number(v).toLocaleString('pl-PL', {minimumFractionDigits:d, maximumFractionDigits:d});

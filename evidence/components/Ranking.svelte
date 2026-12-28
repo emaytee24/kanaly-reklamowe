@@ -1,6 +1,6 @@
 <script>
 	import { zl, num } from './fmt.js';
-	export let data = [], name = 'nazwa', value = 'wartosc', note = null, format = 'zl', digits = 2, scale = null;
+	export let data = [], name = 'nazwa', value = 'wartosc', note = null, format = 'zl', digits = 2, scale = null, best = true;
 	$: rows = Array.from(data ?? []);
 	// scale: wspólna skala dla kilku wykresów obok siebie, żeby równe słupki znaczyły równe kwoty
 	$: max = Math.max(...Array.from(scale ?? rows).map((r) => Number(r[value]) || 0), 1e-9);
@@ -10,7 +10,7 @@
 	{#each rows as r, i}
 		<div class="row" title={note ? r[note] : ''}>
 			<div class="name">{r[name]}{#if note}<small>{r[note]}</small>{/if}</div>
-			<div class="track"><div class="bar" style="width:{(100 * r[value]) / max}%;background:{i === 0 ? '#009a41' : '#2e325b'}"></div></div>
+			<div class="track"><div class="bar" style="width:{(100 * r[value]) / max}%;background:{best && i === 0 ? '#009a41' : '#2e325b'}"></div></div>
 			<div class="val">{format === 'zl' ? zl(r[value], digits) : num(r[value], digits)}</div>
 		</div>
 	{:else}
