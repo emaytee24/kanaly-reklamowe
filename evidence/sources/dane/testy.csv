@@ -1,0 +1,88 @@
+porownanie,A,B,roznica_pp,od,do,p_po_poprawce,istotne
+"kanały, cały rok",Apple Ads,Google Ads,19.1,18.1,20.1,2.31e-283,tak
+"kanały, cały rok",Apple Ads,Meta Ads,7.9,6.9,8.9,4.39e-51,tak
+"kanały, cały rok",Apple Ads,TikTok Ads,42.2,41.2,43.3,0,tak
+"kanały, cały rok",Google Ads,Meta Ads,-11.2,-11.8,-10.6,1.88e-296,tak
+"kanały, cały rok",Google Ads,TikTok Ads,23.2,22.5,23.8,0,tak
+"kanały, cały rok",Meta Ads,TikTok Ads,34.4,33.7,35.0,0,tak
+"kanały, ten sam okres 06-11",Apple Ads,Google Ads,18.3,17.0,19.6,7.21e-161,tak
+"kanały, ten sam okres 06-11",Apple Ads,Meta Ads,9.0,7.7,10.3,6e-43,tak
+"kanały, ten sam okres 06-11",Apple Ads,TikTok Ads,41.7,40.4,43.0,0,tak
+"kanały, ten sam okres 06-11",Google Ads,Meta Ads,-9.3,-10.1,-8.6,3.81e-126,tak
+"kanały, ten sam okres 06-11",Google Ads,TikTok Ads,23.4,22.6,24.2,0,tak
+"kanały, ten sam okres 06-11",Meta Ads,TikTok Ads,32.7,31.9,33.4,0,tak
+"kanały, tylko Android",Google Ads,Meta Ads,25.8,25.0,26.5,0,tak
+"kanały, tylko Android",Google Ads,TikTok Ads,29.1,28.4,29.8,0,tak
+"kanały, tylko Android",Meta Ads,TikTok Ads,3.3,2.5,4.1,8.86e-17,tak
+"kanały, tylko iOS",Apple Ads,Google Ads,12.7,11.4,14.1,1.76e-71,tak
+"kanały, tylko iOS",Apple Ads,Meta Ads,-4.9,-5.9,-3.9,1.36e-21,tak
+"kanały, tylko iOS",Apple Ads,TikTok Ads,27.7,26.3,29.0,7.66e-322,tak
+"kanały, tylko iOS",Google Ads,Meta Ads,-17.6,-18.8,-16.5,1.19e-217,tak
+"kanały, tylko iOS",Google Ads,TikTok Ads,14.9,13.5,16.4,4.68e-89,tak
+"kanały, tylko iOS",Meta Ads,TikTok Ads,32.6,31.5,33.6,0,tak
+kampanie,ASA_IOS_Brand,ASA_IOS_Generic,14.6,12.8,16.5,6.6e-54,tak
+kampanie,ASA_IOS_Brand,GOOG_AND_UAC_Installs,30.6,29.2,32.0,0,tak
+kampanie,ASA_IOS_Brand,GOOG_AND_UAC_tCPA,23.7,22.2,25.1,2.83e-201,tak
+kampanie,ASA_IOS_Brand,GOOG_IOS_UAC_Installs,20.1,18.4,21.7,5.56e-120,tak
+kampanie,ASA_IOS_Brand,META_AND_Advantage,64.5,63.1,65.8,0,tak
+kampanie,ASA_IOS_Brand,META_AND_Broad,42.8,41.2,44.4,0,tak
+kampanie,ASA_IOS_Brand,META_IOS_Advantage,-3.6,-5.0,-2.2,1.69e-06,tak
+kampanie,ASA_IOS_Brand,META_IOS_Broad,0.5,-0.8,1.9,0.891,nie
+kampanie,ASA_IOS_Brand,META_IOS_Lookalike,20.0,18.3,21.7,1.29e-109,tak
+kampanie,ASA_IOS_Brand,TT_AND_Spark,56.8,55.5,58.1,0,tak
+kampanie,ASA_IOS_Brand,TT_IOS_Spark,35.0,33.4,36.6,0,tak
+kampanie,ASA_IOS_Generic,GOOG_AND_UAC_Installs,15.9,14.5,17.4,2.02e-100,tak
+kampanie,ASA_IOS_Generic,GOOG_AND_UAC_tCPA,9.0,7.5,10.6,5e-30,tak
+kampanie,ASA_IOS_Generic,GOOG_IOS_UAC_Installs,5.4,3.7,7.1,2.63e-09,tak
+kampanie,ASA_IOS_Generic,META_AND_Advantage,49.8,48.4,51.3,0,tak
+kampanie,ASA_IOS_Generic,META_AND_Broad,28.2,26.5,29.8,7.24e-222,tak
+kampanie,ASA_IOS_Generic,META_IOS_Advantage,-18.2,-19.8,-16.7,1.26e-129,tak
+kampanie,ASA_IOS_Generic,META_IOS_Broad,-14.1,-15.6,-12.6,2.03e-83,tak
+kampanie,ASA_IOS_Generic,META_IOS_Lookalike,5.3,3.6,7.1,2.08e-08,tak
+kampanie,ASA_IOS_Generic,TT_AND_Spark,42.1,40.7,43.6,0,tak
+kampanie,ASA_IOS_Generic,TT_IOS_Spark,20.3,18.7,22.0,9.25e-123,tak
+kampanie,GOOG_AND_UAC_Installs,GOOG_AND_UAC_tCPA,-6.9,-7.9,-6.0,4.04e-45,tak
+kampanie,GOOG_AND_UAC_Installs,GOOG_IOS_UAC_Installs,-10.5,-11.7,-9.3,1.38e-65,tak
+kampanie,GOOG_AND_UAC_Installs,META_AND_Advantage,33.9,33.1,34.7,0,tak
+kampanie,GOOG_AND_UAC_Installs,META_AND_Broad,12.2,11.0,13.4,1.29e-78,tak
+kampanie,GOOG_AND_UAC_Installs,META_IOS_Advantage,-34.2,-35.1,-33.2,0,tak
+kampanie,GOOG_AND_UAC_Installs,META_IOS_Broad,-30.0,-30.9,-29.2,0,tak
+kampanie,GOOG_AND_UAC_Installs,META_IOS_Lookalike,-10.6,-11.9,-9.3,2.9e-56,tak
+kampanie,GOOG_AND_UAC_Installs,TT_AND_Spark,26.2,25.4,27.0,0,tak
+kampanie,GOOG_AND_UAC_Installs,TT_IOS_Spark,4.4,3.2,5.6,2.17e-12,tak
+kampanie,GOOG_AND_UAC_tCPA,GOOG_IOS_UAC_Installs,-3.6,-4.9,-2.3,1.21e-07,tak
+kampanie,GOOG_AND_UAC_tCPA,META_AND_Advantage,40.8,39.9,41.7,0,tak
+kampanie,GOOG_AND_UAC_tCPA,META_AND_Broad,19.1,17.9,20.4,8.83e-169,tak
+kampanie,GOOG_AND_UAC_tCPA,META_IOS_Advantage,-27.3,-28.3,-26.2,0,tak
+kampanie,GOOG_AND_UAC_tCPA,META_IOS_Broad,-23.1,-24.1,-22.2,0,tak
+kampanie,GOOG_AND_UAC_tCPA,META_IOS_Lookalike,-3.7,-5.1,-2.3,5.72e-07,tak
+kampanie,GOOG_AND_UAC_tCPA,TT_AND_Spark,33.1,32.2,34.0,0,tak
+kampanie,GOOG_AND_UAC_tCPA,TT_IOS_Spark,11.3,10.1,12.5,1.22e-67,tak
+kampanie,GOOG_IOS_UAC_Installs,META_AND_Advantage,44.4,43.2,45.6,0,tak
+kampanie,GOOG_IOS_UAC_Installs,META_AND_Broad,22.7,21.3,24.2,9.15e-187,tak
+kampanie,GOOG_IOS_UAC_Installs,META_IOS_Advantage,-23.7,-24.9,-22.4,8.52e-288,tak
+kampanie,GOOG_IOS_UAC_Installs,META_IOS_Broad,-19.5,-20.7,-18.3,1.09e-224,tak
+kampanie,GOOG_IOS_UAC_Installs,META_IOS_Lookalike,-0.1,-1.6,1.5,0.929,nie
+kampanie,GOOG_IOS_UAC_Installs,TT_AND_Spark,36.7,35.6,37.9,0,tak
+kampanie,GOOG_IOS_UAC_Installs,TT_IOS_Spark,14.9,13.5,16.4,3.27e-88,tak
+kampanie,META_AND_Advantage,META_AND_Broad,-21.7,-22.8,-20.5,1.99e-264,tak
+kampanie,META_AND_Advantage,META_IOS_Advantage,-68.1,-69.0,-67.2,0,tak
+kampanie,META_AND_Advantage,META_IOS_Broad,-63.9,-64.7,-63.1,0,tak
+kampanie,META_AND_Advantage,META_IOS_Lookalike,-44.5,-45.8,-43.2,0,tak
+kampanie,META_AND_Advantage,TT_AND_Spark,-7.7,-8.4,-7.0,4.1e-67,tak
+kampanie,META_AND_Advantage,TT_IOS_Spark,-29.5,-30.6,-28.4,0,tak
+kampanie,META_AND_Broad,META_IOS_Advantage,-46.4,-47.7,-45.1,0,tak
+kampanie,META_AND_Broad,META_IOS_Broad,-42.3,-43.5,-41.1,0,tak
+kampanie,META_AND_Broad,META_IOS_Lookalike,-22.8,-24.4,-21.2,7.77e-171,tak
+kampanie,META_AND_Broad,TT_AND_Spark,14.0,12.8,15.1,6.4e-154,tak
+kampanie,META_AND_Broad,TT_IOS_Spark,-7.8,-9.2,-6.4,4.09e-25,tak
+kampanie,META_IOS_Advantage,META_IOS_Broad,4.1,3.2,5.1,5.61e-16,tak
+kampanie,META_IOS_Advantage,META_IOS_Lookalike,23.6,22.2,25.0,8.04e-252,tak
+kampanie,META_IOS_Advantage,TT_AND_Spark,60.4,59.5,61.3,0,tak
+kampanie,META_IOS_Advantage,TT_IOS_Spark,38.6,37.3,39.8,0,tak
+kampanie,META_IOS_Broad,META_IOS_Lookalike,19.5,18.1,20.8,2.54e-191,tak
+kampanie,META_IOS_Broad,TT_AND_Spark,56.2,55.5,57.0,0,tak
+kampanie,META_IOS_Broad,TT_IOS_Spark,34.4,33.3,35.6,0,tak
+kampanie,META_IOS_Lookalike,TT_AND_Spark,36.8,35.5,38.1,0,tak
+kampanie,META_IOS_Lookalike,TT_IOS_Spark,15.0,13.5,16.5,1.32e-79,tak
+kampanie,TT_AND_Spark,TT_IOS_Spark,-21.8,-22.9,-20.7,0,tak

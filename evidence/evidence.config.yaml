@@ -1,0 +1,15 @@
+appearance:
+  default: light
+  switcher: false
+theme:
+  colorPalettes:
+    kanaly:
+      light: ["#257de0", "#f47230", "#00b894", "#f2a600"]
+      dark: ["#338ced", "#e76624", "#00a888", "#d28e05"]
+plugins:
+  components:
+    "@evidence-dev/core-components": {}
+  datasources:
+    "@evidence-dev/csv": {}
+deployment:
+  basePath: /kanaly-reklamowe

@@ -1,0 +1,58 @@
+---
+title: Gdzie dołożyć?
+hide_title: true
+sidebar_position: 2
+---
+<script>
+  import Kpi from '../../components/Kpi.svelte';
+  import Ranking from '../../components/Ranking.svelte';
+  import Kampanie from '../../components/Kampanie.svelte';
+  import { kolory, zl } from '../../components/fmt.js';
+</script>
+
+<div class="hero">
+  <div class="eyebrow">Rekomendacja</div>
+  <h1>Przenieść pieniądze z dwóch słabych kampanii: o 8–14% więcej wracających z reklam</h1>
+  <p>„TikTok, Android” i „Meta, Android Advantage” dostały w roku 102 tys. zł (13% budżetu), w listopadzie 17 tys. zł. To szacunek, nie obietnica.</p>
+</div>
+
+```sql platformy
+select kanal || ' · ' || case telefon when 'iOS' then 'iPhone' else telefon end nazwa, kanal, (sum(koszt)/nullif(sum(pobrania_platne),0)) / nullif(sum(wracajacy_platne)/nullif(sum(oceniani_platne),0),0) cena
+from dane.dzienne where kanal not in ('Organic','Samsung Ads') and telefon in ('iOS','Android')
+group by kanal, telefon order by telefon, cena
+```
+
+```sql iphone
+select * from ${platformy} where nazwa like '%iPhone' order by cena
+```
+
+```sql android
+select * from ${platformy} where nazwa like '%Android' order by cena
+```
+
+<div class="two">
+  <div class="card"><h3>iPhone</h3><p class="sub">Tu wygrywa Meta</p><Ranking data={iphone} name=kanal value=cena colorBy=kanal /></div>
+  <div class="card"><h3>Android</h3><p class="sub">Tu wygrywa Google, Meta jest słaba</p><Ranking data={android} name=kanal value=cena colorBy=kanal /></div>
+</div>
+
+```sql scenariusz
+select case dokad when 'GOOG_AND_UAC_Installs' then 'Google, Android (instalacje)' when 'GOOG_AND_UAC_tCPA' then 'Google, Android (koszt docelowy)'
+  when 'META_IOS_Advantage' then 'Meta, iPhone „Advantage”' else 'Meta, iPhone „szeroka”' end nazwa,
+  dodatkowi_netto, '+' || replace(proc_wiecej::varchar,'.',',') || '% więcej wracających' opis
+from dane.scenariusz order by dodatkowi_netto desc
+```
+
+<div class="card">
+  <h3>Dokąd przenieść 102 tys. zł?</h3>
+  <p class="sub">Dodatkowi wracający w skali roku, już po odjęciu utraconych. Zakładamy, że dodatkowe złotówki działają nieco słabiej.</p>
+  <Ranking data={scenariusz} value=dodatkowi_netto note=opis format=num digits={0} color="#00b894" />
+</div>
+
+<div class="card">
+  <h3>Plan na 4 tygodnie</h3>
+  <ol>
+    <li>Co tydzień przenosić ćwierć budżetu dwóch słabych kampanii: najpierw do Google na Androidzie, potem do Mety na iPhonie.</li>
+    <li>Zatrzymać przesuwanie, jeśli cena wracającego w kampanii przyjmującej przekroczy 13 zł.</li>
+    <li>Wyłączyć reklamę części odbiorców dla „Apple, nasza marka” i TikToka, żeby zmierzyć jej realny wpływ.</li>
+  </ol>
+</div>
