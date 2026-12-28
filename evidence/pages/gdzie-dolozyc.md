@@ -31,8 +31,8 @@ select * from ${platformy} where nazwa like '%Android' order by cena
 ```
 
 <div class="two">
-  <div class="card"><h3>iPhone</h3><p class="sub">Tu wygrywa Meta</p><Ranking data={iphone} name=kanal value=cena colorBy=kanal /></div>
-  <div class="card"><h3>Android</h3><p class="sub">Tu wygrywa Google, Meta jest słaba</p><Ranking data={android} name=kanal value=cena colorBy=kanal /></div>
+  <div class="card"><h3>iPhone</h3><p class="sub">Tu wygrywa Meta. Ta sama skala co obok.</p><Ranking data={iphone} scale={platformy} name=kanal value=cena /></div>
+  <div class="card"><h3>Android</h3><p class="sub">Tu wygrywa Google, Meta jest słaba</p><Ranking data={android} scale={platformy} name=kanal value=cena /></div>
 </div>
 
 ```sql scenariusz
@@ -46,7 +46,7 @@ from dane.scenariusz order by dodatkowi_netto desc
 <div class="card">
   <h3>Dokąd przenieść 102 tys. zł?</h3>
   <p class="sub">Dodatkowi wracający w skali roku, po odjęciu utraconych, przy założeniu, że każda kolejna złotówka działa słabiej. Budżety rosną tu mocno, więc to orientacja, nie prognoza.</p>
-  <Ranking data={scenariusz} value=dodatkowi_netto note=opis format=num digits={0} color="#4a55d6" />
+  <Ranking data={scenariusz} value=dodatkowi_netto note=opis format=num digits={0} />
 </div>
 
 <div class="card">

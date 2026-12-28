@@ -7,14 +7,23 @@ sidebar_position: 1
   import Kpi from '../components/Kpi.svelte';
   import Ranking from '../components/Ranking.svelte';
   import Kampanie from '../components/Kampanie.svelte';
+  import Ludziki from '../components/Ludziki.svelte';
   import { kolory, zl } from '../components/fmt.js';
 </script>
 
 <div class="head">
   <div class="eyebrow">Reklamy aplikacji · styczeń–listopad 2026</div>
   <h1>Tanie pobranie to nie to samo co wartościowy użytkownik</h1>
-  <p>Liczy się cena wracającego: ile płacimy za osobę, która między 2. a 7. dniem od instalacji czegoś szuka lub otwiera treść. Im niżej, tym lepiej.</p>
+  <p>Wracający to osoba, która między 2. a 7. dniem od instalacji czegoś szuka lub otwiera treść.</p>
 </div>
+
+```sql obraz
+select kampania, sum(koszt)/sum(pobrania_platne) cena_pobrania, sum(wracajacy_platne)/sum(oceniani_platne) wraca,
+  (sum(koszt)/sum(pobrania_platne)) / (sum(wracajacy_platne)/sum(oceniani_platne)) cena
+from dane.dzienne where kampania in ('Meta, Android „Advantage”','Meta, iPhone „Advantage”') group by kampania order by cena desc
+```
+
+<Ludziki data={obraz} />
 
 ```sql miesiace
 select * from (values (1,'styczeń'),(2,'luty'),(3,'marzec'),(4,'kwiecień'),(5,'maj'),(6,'czerwiec'),(7,'lipiec'),(8,'sierpień'),(9,'wrzesień'),(10,'październik'),(11,'listopad')) t(nr,nazwa)
@@ -51,11 +60,11 @@ from dane.dzienne where month(data::date) between ${inputs.od.value} and ${input
 ```
 
 <div class="kpis">
-  <Kpi hero label="Cena wracającego" value={suma[0]?.cena} format=zl digits={2} note="najważniejsza liczba" />
-  <Kpi label="Wydatki" value={suma[0]?.koszt} format=zl note="na reklamy" />
+  <Kpi hero label="Cena wracającego" value={suma[0]?.cena} format=zl digits={2} />
+  <Kpi label="Wydatki" value={suma[0]?.koszt} format=zl />
   <Kpi label="Pobrania" value={suma[0]?.pobrania} note="razem z bezpłatnymi" />
-  <Kpi label="Cena pobrania" value={suma[0]?.cena_pobrania} format=zl digits={2} note="tylko płatne" />
-  <Kpi label="Wraca" value={suma[0]?.wraca} format=pct note="z płatnych pobrań" />
+  <Kpi label="Cena pobrania" value={suma[0]?.cena_pobrania} format=zl digits={2} />
+  <Kpi label="Wraca" value={suma[0]?.wraca} format=pct />
 </div>
 
 ```sql kanaly
@@ -67,7 +76,7 @@ group by kanal having sum(oceniani_platne)>0 order by cena
 <div class="card">
   <h3>Który kanał daje najtańszego wracającego?</h3>
   <p class="sub">Cena wracającego, od najlepszego. Samsung pominięty: test za 59 zł to za mało danych.</p>
-  <Ranking data={kanaly} name=kanal value=cena note=opis colorBy=kanal />
+  <Ranking data={kanaly} name=kanal value=cena note=opis />
 </div>
 
 ```sql kampanie
