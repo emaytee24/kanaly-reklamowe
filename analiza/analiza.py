@@ -1,6 +1,6 @@
 """Od surowych CSV do liczb w raporcie. Uruchomienie: python3 analiza.py <folder_z_csv>
 Tylko biblioteka standardowa Pythona (3.9+)."""
-import csv, math, random, sqlite3, sys
+import csv, math, random, shutil, sqlite3, sys
 from collections import defaultdict
 from datetime import datetime
 from itertools import combinations
@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 TU = Path(__file__).resolve().parent
 WYNIKI = TU / "wyniki"; WYNIKI.mkdir(exist_ok=True)
+DASHBOARD = TU.parent / "evidence" / "sources" / "dane"
 PL = ZoneInfo("Europe/Warsaw")
 
 def wczytaj(db, folder):
@@ -79,18 +80,51 @@ def elastycznosc(db):
     return {k: xy[k] / xx[k] for k in xx if xx[k]}
 
 def scenariusz(db):
-    """Przenosimy budżet dwóch najdroższych kampanii. Nowe pieniądze działają słabiej niż średnio."""
+    """Przenosimy budżet dwóch najdroższych kampanii. Przy większym budżecie każda kolejna złotówka
+    działa słabiej: wracający = dzisiejsi * (nowy budżet / stary) ** elastyczność."""
     k = {r[0]: (r[1], r[2]) for r in db.execute("SELECT kampania, koszt, koszt_wracajacego FROM kampanie WHERE koszt>0")}
     el = elastycznosc(db)
     slabe = ["TT_AND_Spark", "META_AND_Advantage"]
     budzet = sum(k[s][0] for s in slabe)
     tracimy = sum(k[s][0] / k[s][1] for s in slabe)
     razem = sum(c / a for c, a in k.values())
+    cele = ["GOOG_AND_UAC_Installs", "GOOG_AND_UAC_tCPA", "META_IOS_Advantage", "META_IOS_Broad"]
+
+    def zysk(cel, kwota):
+        c, a = k[cel]
+        return c / a * ((1 + kwota / c) ** el[cel] - 1)
+
     wynik = []
-    for cel in ["GOOG_AND_UAC_Installs", "GOOG_AND_UAC_tCPA", "META_IOS_Advantage", "META_IOS_Broad"]:
-        krancowy = k[cel][1] / el[cel]
-        netto = budzet / krancowy - tracimy
-        wynik.append([cel, round(budzet), round(el[cel], 2), round(krancowy, 2), round(netto), round(100*netto/razem, 1)])
+    for cel in cele:
+        netto = zysk(cel, budzet) - tracimy
+        wynik.append([cel, round(budzet), round(el[cel], 2), round(100 * budzet / k[cel][0]), round(netto),
+                      round(100 * netto / razem, 1)])
+    netto = sum(zysk(cel, budzet / len(cele)) for cel in cele) - tracimy
+    wynik.append(["po_rowno", round(budzet), "", "", round(netto), round(100 * netto / razem, 1)])
+    return wynik
+
+def przedzial_kanalow(db, powtorzen=2000):
+    """Czy kanały różnią się CENĄ wracającego (nie tylko odsetkiem)? Bootstrap po dniach,
+    te same wylosowane dni dla wszystkich kanałów, więc można odejmować ceny od siebie."""
+    random.seed(1)
+    dni = defaultdict(dict)
+    for k, d, *w in db.execute("SELECT kanal, dzien, SUM(koszt), SUM(instalacje), SUM(wracajacy), SUM(oceniani) "
+                               "FROM dziennie WHERE koszt IS NOT NULL AND kanal<>'Samsung Ads' "
+                               "AND dzien <= '2026-11-23' GROUP BY 1, 2"):
+        dni[d][k] = w
+    daty, ceny = sorted(dni), defaultdict(list)
+    for _ in range(powtorzen):
+        suma = defaultdict(lambda: [0, 0, 0, 0])
+        for d in random.choices(daty, k=len(daty)):
+            for k, w in dni[d].items():
+                suma[k] = [x + y for x, y in zip(suma[k], w)]
+        for k, (c, i, a, o) in suma.items():
+            ceny[k].append(c / i / (a / o))
+    ceny["Google Ads minus Meta Ads"] = [g - m for g, m in zip(ceny["Google Ads"], ceny["Meta Ads"])]
+    wynik = []
+    for k, v in ceny.items():
+        v = sorted(v)
+        wynik.append([k, round(v[int(.025 * len(v))], 2), round(v[int(.975 * len(v))], 2)])
     return wynik
 
 def tabela(nazwa, naglowek, wiersze):
@@ -137,16 +171,21 @@ def main():
              + testy_par(db, "kampanie", "kampania", platne))
     tabela("6_testy", ["porownanie", "A", "B", "roznica_pp", "od", "do", "p_po_poprawce", "istotne"], testy)
     tabela("7_koszt_przedzial", ["kampania", "dni", "od", "do"], przedzial_kosztu(db))
-    tabela("8_scenariusz", ["dokad", "przenoszone_PLN", "elastycznosc", "koszt_kolejnego_wracajacego", "dodatkowi_netto", "proc_wiecej"], scenariusz(db))
+    tabela("8_scenariusz", ["dokad", "przenoszone_PLN", "elastycznosc", "wzrost_budzetu_proc", "dodatkowi_netto", "proc_wiecej"], scenariusz(db))
 
     # sprawdzenie, czy wnioski nie zależą od przyjętej definicji wartościowego użytkownika
     zapisz(db, "9_inne_definicje", """SELECT kampania, ROUND(AVG(wraca),3) wraca, ROUND(AVG(konfiguracja),3) konfiguracja
         FROM instalacje WHERE oceniany=1 AND kampania<>'' GROUP BY 1 ORDER BY 2 DESC""")
-    zapisz(db, "10_looker", "SELECT * FROM looker ORDER BY data, kampania, telefon")
-    zapisz(db, "11_looker_sieci", "SELECT * FROM looker_sieci ORDER BY miesiac, kanal")
+    tabela("11_kanaly_przedzial", ["kanal", "od", "do"], przedzial_kanalow(db))
+    zapisz(db, "10_dane_dashboardu", "SELECT * FROM dane_dashboardu ORDER BY data, kampania, telefon")
     for kol, zrodlo in [("koszt", "SELECT SUM(cost_pln) FROM raw_spend"), ("pobrania", "SELECT COUNT(*) FROM raw_installs")]:
-        assert abs(jedna(f"SELECT SUM({kol}) FROM looker") - jedna(zrodlo)) < 0.01, f"dashboard: nie zgadza sie {kol}"
-    print("Gotowe. Wyniki w", WYNIKI)
+        assert abs(jedna(f"SELECT SUM({kol}) FROM dane_dashboardu") - jedna(zrodlo)) < 0.01, f"dashboard: nie zgadza sie {kol}"
+    # dashboard czyta dokładnie te pliki, więc jedno uruchomienie odświeża też jego dane
+    for zrodlo, cel in [("10_dane_dashboardu", "dzienne"), ("6_testy", "testy"), ("8_scenariusz", "scenariusz"),
+                        ("5_sieci_vs_mmp", "sieci"), ("7_koszt_przedzial", "przedzial"),
+                        ("11_kanaly_przedzial", "przedzial_kanaly")]:
+        shutil.copyfile(WYNIKI / f"{zrodlo}.csv", DASHBOARD / f"{cel}.csv")
+    print("Gotowe. Wyniki w", WYNIKI, "i w", DASHBOARD)
 
 if __name__ == "__main__":
     main()

@@ -2,3 +2,7 @@ __pycache__/
 *.db
 analiza/wyniki/
 .DS_Store
+raport/
+evidence/node_modules/
+evidence/.evidence/
+evidence/build/

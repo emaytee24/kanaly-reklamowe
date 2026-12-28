@@ -3,7 +3,6 @@
 	export let data = [];
 	$: rows = Array.from(data ?? []);
 	$: max = Math.max(...rows.map((r) => Number(r.cena) || 0), 1);
-	const styl = { 'Dołóż': '#0a7d4b;background:#e2f6ec', 'Trzymaj': '#1d5fb8;background:#e6f0fd', 'Sprawdź': '#8a5a00;background:#fdf1d8', 'Ogranicz': '#b3261e;background:#fce8e6' };
 </script>
 
 <div class="wrap">
@@ -17,7 +16,7 @@
 					<td class="r">{zl(r.koszt)}</td>
 					<td class="r">{zl(r.cena_pobrania, 2)}</td>
 					<td class="r">{pct(r.wraca, 0)}</td>
-					<td class="r"><span class="chip" style="color:{styl[r.decyzja]}">{r.decyzja}</span></td>
+					<td class="r"><span class="chip {r.decyzja}">{r.decyzja}</span></td>
 				</tr>
 			{/each}
 		</tbody>
@@ -36,4 +35,8 @@
 	.track{flex:1;height:10px;background:#f1f2f6;border-radius:99px;overflow:hidden}
 	.bar{height:100%;border-radius:99px}
 	.chip{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
+	.Dołóż{color:#0a7d4b;background:#e2f6ec}
+	.Trzymaj{color:#1d5fb8;background:#e6f0fd}
+	.Sprawdź{color:#8a5a00;background:#fdf1d8}
+	.Ogranicz{color:#b3261e;background:#fce8e6}
 </style>

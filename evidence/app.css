@@ -352,4 +352,7 @@ article ol{list-style:decimal;padding-left:20px}
 
 aside a.sticky{position:static;background:transparent;box-shadow:none;font-weight:400;color:var(--mute)}
 aside a[href]{padding:6px 10px;border-radius:10px}
-aside a.tu{background:#fff;color:#257de0!important;font-weight:700;box-shadow:0 4px 14px -8px rgba(20,22,28,.35)}
+html[data-strona="start"] aside a[href="/kanaly-reklamowe/"],
+html[data-strona="gdzie-dolozyc"] aside a[href$="/gdzie-dolozyc"],
+html[data-strona="trend"] aside a[href$="/trend"],
+html[data-strona="czy-ufac"] aside a[href$="/czy-ufac"]{background:#fff;color:#257de0!important;font-weight:700;box-shadow:0 4px 14px -8px rgba(20,22,28,.35)}

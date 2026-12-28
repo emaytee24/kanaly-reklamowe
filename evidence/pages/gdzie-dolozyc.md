@@ -12,7 +12,7 @@ sidebar_position: 2
 
 <div class="hero">
   <div class="eyebrow">Rekomendacja</div>
-  <h1>Przenieść pieniądze z dwóch słabych kampanii: o 8–14% więcej wracających z reklam</h1>
+  <h1>Przenieść pieniądze z dwóch słabych kampanii: o 7–13% więcej wracających z reklam</h1>
   <p>„TikTok, Android” i „Meta, Android Advantage” dostały w roku 102 tys. zł (13% budżetu), w listopadzie 17 tys. zł. To szacunek, nie obietnica.</p>
 </div>
 
@@ -37,22 +37,23 @@ select * from ${platformy} where nazwa like '%Android' order by cena
 
 ```sql scenariusz
 select case dokad when 'GOOG_AND_UAC_Installs' then 'Google, Android (instalacje)' when 'GOOG_AND_UAC_tCPA' then 'Google, Android (koszt docelowy)'
-  when 'META_IOS_Advantage' then 'Meta, iPhone „Advantage”' else 'Meta, iPhone „szeroka”' end nazwa,
-  dodatkowi_netto, '+' || replace(proc_wiecej::varchar,'.',',') || '% więcej wracających' opis
+  when 'META_IOS_Advantage' then 'Meta, iPhone „Advantage”' when 'META_IOS_Broad' then 'Meta, iPhone „szeroka”' else 'Po równo na te cztery' end nazwa,
+  dodatkowi_netto,
+  '+' || replace(proc_wiecej::varchar,'.',',') || '% więcej wracających' || coalesce(' · budżet kampanii +' || wzrost_budzetu_proc::int || '%','') opis
 from dane.scenariusz order by dodatkowi_netto desc
 ```
 
 <div class="card">
   <h3>Dokąd przenieść 102 tys. zł?</h3>
-  <p class="sub">Dodatkowi wracający w skali roku, już po odjęciu utraconych. Zakładamy, że dodatkowe złotówki działają nieco słabiej.</p>
+  <p class="sub">Dodatkowi wracający w skali roku, po odjęciu utraconych, przy założeniu, że każda kolejna złotówka działa słabiej. Budżety rosną tu mocno, więc to orientacja, nie prognoza.</p>
   <Ranking data={scenariusz} value=dodatkowi_netto note=opis format=num digits={0} color="#00b894" />
 </div>
 
 <div class="card">
   <h3>Plan na 4 tygodnie</h3>
   <ol>
-    <li>Co tydzień przenosić ćwierć budżetu dwóch słabych kampanii: najpierw do Google na Androidzie, potem do Mety na iPhonie.</li>
-    <li>Zatrzymać przesuwanie, jeśli cena wracającego w kampanii przyjmującej przekroczy 13 zł.</li>
+    <li>Co tydzień przenosić ćwierć budżetu dwóch słabych kampanii: najpierw do Google na Androidzie, potem do Mety na iPhonie. Na papierze Meta na iPhonie daje więcej, ale pieniądze z Androida najbezpieczniej zostawić przy tych samych telefonach: nie wiemy, ilu nowych właścicieli iPhonów da się jeszcze dotrzeć.</li>
+    <li>Zatrzymać przesuwanie, jeśli cena wracającego w kampanii przyjmującej przekroczy 13 zł (nasza propozycja hamulca: kilkanaście procent powyżej dzisiejszej średniej 11,43 zł).</li>
     <li>Wyłączyć reklamę części odbiorców dla „Apple, nasza marka” i TikToka, żeby zmierzyć jej realny wpływ.</li>
   </ol>
 </div>

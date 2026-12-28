@@ -13,8 +13,8 @@ sidebar_position: 4
 
 <div class="hero">
   <div class="eyebrow">Wiarygodność</div>
-  <h1>Różnice między kanałami to nie przypadek, ale panele sieci zawyżają pobrania</h1>
-  <p>Każda z 6 par kanałów różni się odsetkiem wracających istotnie statystycznie. To nie dowodzi, że różnicę wywołała sama reklama: kanały docierają do różnych ludzi.</p>
+  <h1>Różnice między kanałami to nie przypadek, a panele sieci liczą więcej pobrań niż my</h1>
+  <p>Każda z 6 par kanałów różni się odsetkiem wracających istotnie statystycznie, a ceny wracającego też się nie pokrywają (tabela niżej). To nie dowodzi, że różnicę wywołała sama reklama: kanały docierają do różnych ludzi.</p>
 </div>
 
 ```sql sieci
@@ -30,6 +30,16 @@ from dane.testy where porownanie='kanały, cały rok' and A<>'Samsung Ads' and B
 <div class="two">
   <div class="card"><h3>Ile razy więcej pobrań liczy sieć</h3><p class="sub">Dlatego nie oceniamy kampanii z paneli sieci.</p><Ranking data={sieci} name=kanal value=krotnosc note=opis format=num digits={2} colorBy=kanal /></div>
   <div class="card"><h3>Różnica w odsetku wracających</h3><p class="sub">W punktach procentowych. Test dwóch proporcji z poprawką Holma.</p><Ranking data={pary} value=roznica note=opis format=num digits={1} color="#5b4be0" /></div>
+</div>
+
+```sql przedzial_kanaly
+select kanal nazwa, "od" dolna, "do" gorna, 327 dni from dane.przedzial_kanaly where kanal not like '%minus%' order by dolna
+```
+
+<div class="card">
+  <h3>Czy kanały różnią się też ceną?</h3>
+  <p class="sub">95% przedział ceny wracającego. Przedziały się nie nakładają; Google jest droższy od Mety o 0,9–1,2 zł.</p>
+  <Przedzial data={przedzial_kanaly} />
 </div>
 
 ```sql przedzial

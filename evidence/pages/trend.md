@@ -6,13 +6,19 @@ sidebar_position: 3
 
 <div class="hero">
   <div class="eyebrow">Zmiany w czasie</div>
-  <h1>Ceny są stabilne. Zmieniał się głównie podział pieniędzy</h1>
-  <p>Wydatki na Metę wzrosły z 17 tys. zł w styczniu do 48 tys. zł w listopadzie. TikTok działa od marca.</p>
+  <h1>Wydajemy 2,4 razy więcej, a cena wracającego się nie pogorszyła</h1>
+  <p>Wydatki wzrosły z 51 tys. zł w styczniu do 120 tys. zł w listopadzie. Udział Google spadł z 49% do 26%, TikTok (od marca) doszedł do 20%, Meta urosła z 34% do 40%.</p>
 </div>
+
+<Dropdown name=telefon_trend title="Telefon" defaultValue="%">
+  <DropdownOption value="%" valueLabel="wszystkie" />
+  <DropdownOption value="iOS" valueLabel="iPhone" />
+  <DropdownOption value="Android" valueLabel="Android" />
+</Dropdown>
 
 ```sql mies
 select month(data::date) nr, kanal, (sum(koszt)/nullif(sum(pobrania_platne),0)) / nullif(sum(wracajacy_platne)/nullif(sum(oceniani_platne),0),0) cena, sum(koszt) koszt
-from dane.dzienne where kanal not in ('Organic','Samsung Ads') group by 1,2 order by 1,2
+from dane.dzienne where kanal not in ('Organic','Samsung Ads') and telefon like '${inputs.telefon_trend.value}' group by 1,2 order by 1,2
 ```
 
 <script>

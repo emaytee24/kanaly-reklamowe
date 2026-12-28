@@ -1,5 +1,6 @@
-dokad,przenoszone_PLN,elastycznosc,koszt_kolejnego_wracajacego,dodatkowi_netto,proc_wiecej
-GOOG_AND_UAC_Installs,102110,0.74,12.11,5631,8.3
-GOOG_AND_UAC_tCPA,102110,0.81,11.95,5748,8.4
-META_IOS_Advantage,102110,0.86,8.16,9707,14.2
-META_IOS_Broad,102110,0.86,9.5,7946,11.7
+dokad,przenoszone_PLN,elastycznosc,wzrost_budzetu_proc,dodatkowi_netto,proc_wiecej
+GOOG_AND_UAC_Installs,102110,0.74,112,4764,7.0
+GOOG_AND_UAC_tCPA,102110,0.81,123,5057,7.4
+META_IOS_Advantage,102110,0.86,133,8915,13.1
+META_IOS_Broad,102110,0.86,82,7459,10.9
+po_rowno,102110,,,7034,10.3

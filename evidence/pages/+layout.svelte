@@ -3,15 +3,13 @@
 	import '../app.css';
 	import { EvidenceDefaultLayout } from '@evidence-dev/core-components';
 	import { afterNavigate } from '$app/navigation';
-	import { tick } from 'svelte';
 	export let data;
 
-	// zaznacza w menu stronę, na której jesteśmy
-	const bezUkosnika = (p) => p.replace(/\/+$/, '');
-	afterNavigate(async () => {
-		await tick();
-		for (const a of document.querySelectorAll('aside a[href]'))
-			a.classList.toggle('tu', bezUkosnika(a.pathname) === bezUkosnika(location.pathname));
+	// zaznacza w menu stronę, na której jesteśmy (styl w app.css)
+	afterNavigate(() => {
+		const czesci = location.pathname.split('/').filter(Boolean);
+		document.documentElement.dataset.strona =
+			['gdzie-dolozyc', 'trend', 'czy-ufac'].find((s) => czesci.includes(s)) ?? 'start';
 	});
 </script>
 

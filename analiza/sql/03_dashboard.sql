@@ -9,7 +9,7 @@ INSERT INTO nazwy VALUES
  ('ASA_IOS_Brand','Apple, nasza marka'), ('ASA_IOS_Generic','Apple, hasła ogólne'),
  ('TT_AND_Spark','TikTok, Android'), ('TT_IOS_Spark','TikTok, iPhone'), ('SAM_AND_Test','Samsung, test'), ('','Bez reklamy');
 
-CREATE VIEW looker AS
+CREATE VIEW dane_dashboardu AS
 WITH i AS (
   SELECT dzien, kanal, kampania,
          CASE WHEN system IS NOT NULL THEN system
@@ -26,9 +26,3 @@ SELECT i.dzien AS data, i.kanal, n.nazwa AS kampania, i.telefon,
        CASE WHEN i.kanal<>'Organic' THEN i.wracajacy ELSE 0 END AS wracajacy_platne
 FROM i JOIN nazwy n USING (kampania)
 LEFT JOIN raw_spend s ON s.day=i.dzien AND s.campaign=i.kampania;
-
-CREATE VIEW looker_sieci AS
-WITH z AS (SELECT substr(dzien_pl(reported_at),1,7) m, network kanal, COUNT(*) n FROM zgloszenia GROUP BY 1,2),
-     i AS (SELECT substr(dzien,1,7) m, kanal, COUNT(*) n FROM instalacje GROUP BY 1,2)
-SELECT i.m || '-01' AS miesiac, i.kanal, z.n AS zgloszenia_sieci, i.n AS instalacje_mmp
-FROM i JOIN z USING (m, kanal);
