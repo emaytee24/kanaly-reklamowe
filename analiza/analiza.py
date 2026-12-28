@@ -98,7 +98,7 @@ def tabela(nazwa, naglowek, wiersze):
         w = csv.writer(f); w.writerow(naglowek); w.writerows(wiersze)
 
 def main():
-    baza = TU / "blix.db"; baza.unlink(missing_ok=True)
+    baza = TU / "dane.db"; baza.unlink(missing_ok=True)
     db = sqlite3.connect(baza)
     db.create_function("dzien_pl", 1, lambda t: datetime.fromtimestamp(t, PL).date().isoformat(), deterministic=True)
     wczytaj(db, sys.argv[1])
