@@ -13,7 +13,7 @@
 			{#each rows as r}
 				<tr>
 					<td><span class="dot" style="background:{kolory[r.kanal]}"></span>{r.kampania}</td>
-					<td class="barcell"><div class="track"><div class="bar" style="width:{(100 * r.cena) / max}%;background:{kolory[r.kanal]}"></div></div><b>{zl(r.cena, 2)}</b></td>
+					<td><div class="barcell"><div class="track"><div class="bar" style="width:{(100 * r.cena) / max}%;background:{kolory[r.kanal]}"></div></div><b>{zl(r.cena, 2)}</b></div></td>
 					<td class="r">{zl(r.koszt)}</td>
 					<td class="r">{zl(r.cena_pobrania, 2)}</td>
 					<td class="r">{pct(r.wraca, 0)}</td>
