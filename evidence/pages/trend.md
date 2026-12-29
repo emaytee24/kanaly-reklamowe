@@ -27,6 +27,7 @@ from dane.dzienne where kanal not in ('Organic','Samsung Ads') and telefon like 
 <script>
   import { kolory } from '../../components/fmt.js';
   import Wybor from '../../components/Wybor.svelte';
+  import Miesiace from '../../components/Miesiace.svelte';
   import RokObraz from '../../components/RokObraz.svelte';
   const MIES = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis'];
   const KANALY = ['Meta Ads','Google Ads','Apple Ads','TikTok Ads'];
@@ -41,14 +42,13 @@ from dane.dzienne where kanal not in ('Organic','Samsung Ads') and telefon like 
     xAxis: {type: 'category', data: MIES, axisTick: {show: false}},
     yAxis: {type: 'value', splitLine: {lineStyle: {color: '#e6e8f5'}}, axisLabel: {formatter: v => liczba(v) + ' zł'}}
   });
-  $: linie = {...baza(2), series: KANALY.map(k => ({name: k, type: 'line', data: seria(mies, k, 'cena'), color: kolory[k], lineStyle: {width: 3}, symbol: 'circle', symbolSize: 8}))};
   $: slupki = {...baza(0), series: KANALY.map(k => ({name: k, type: 'bar', stack: 'w', barWidth: 26, data: seria(mies, k, 'koszt'), color: kolory[k], itemStyle: {borderColor: '#fff', borderWidth: 1, borderRadius: 3}}))};
 </script>
 
 <div class="card">
   <h3>Cena wracającego miesiąc po miesiącu</h3>
-  <p class="sub">Im niżej, tym lepiej.</p>
-  <ECharts config={linie} />
+  <p class="sub">Im niżej, tym lepiej. Każdy kanał ma własny pas, a 1 zł ma wszędzie tę samą wysokość.</p>
+  <Miesiace data={mies} />
 </div>
 
 <div class="card">
