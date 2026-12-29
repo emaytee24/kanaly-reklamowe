@@ -14,7 +14,7 @@ sidebar_position: 2
 <div class="head">
   <div class="eyebrow">Rekomendacja</div>
   <h1>Te same pieniądze, więcej ludzi wracających do aplikacji</h1>
-  <p>Dwie reklamy na Androidzie (TikTok i Meta „Advantage”) ściągają głównie osoby, które nie wracają. Jeśli ich pieniądze (102 tys. zł w tym roku, z czego 17 tys. w listopadzie) damy lepszym reklamom, wracających z reklam będzie o 7–13% więcej. To szacunek, nie obietnica.</p>
+  <p>Dwie reklamy na Androidzie (TikTok i Meta „Advantage”) ściągają głównie osoby, które nie wracają. W tym roku wydaliśmy na nie 102 tys. zł, czyli 13 zł z każdych 100 (w samym listopadzie 17 tys. zł). Gdyby te pieniądze poszły na lepsze reklamy, z reklam wracałoby o 7–13% więcej osób. To nasze wyliczenie, nie gwarancja.</p>
 </div>
 
 ```sql tysiac
@@ -55,7 +55,7 @@ from dane.scenariusz order by dodatkowi_netto desc
 
 <div class="card">
   <h3>Dokąd przenieść 102 tys. zł?</h3>
-  <p class="sub">Dodatkowi wracający w skali roku, po odjęciu utraconych, przy założeniu, że każda kolejna złotówka działa słabiej. Budżety rosną tu mocno, więc to orientacja, nie prognoza.</p>
+  <p class="sub">Ile osób więcej wróciłoby w ciągu roku (już po odjęciu tych, których stracimy, wyłączając słabe reklamy). Liczymy ostrożnie, bo przy większych wydatkach reklama drożeje. Dobre reklamy dostałyby tu dużo więcej pieniędzy niż dotąd, więc traktuj to jako przybliżenie.</p>
   <Ranking data={scenariusz} value=dodatkowi_netto note=opis format=num digits={0} />
 </div>
 

@@ -17,7 +17,7 @@
 			<b>{num(1000 / r.cena)}</b>
 		</div>
 	{/each}
-	<p>Średnio w całym roku. Kolejne złotówki w dobrej kampanii działają słabiej, dlatego szacunek zysku to tylko 7–13%.</p>
+	<p>To średnie ceny z całego roku. Gdy dołożymy pieniędzy do dobrej reklamy, każda następna osoba będzie zwykle kosztować więcej. Dlatego nie obiecujemy kilka razy więcej, tylko 7–13% więcej wracających ze wszystkich reklam.</p>
 </div>
 
 <style>
