@@ -39,4 +39,4 @@ Pierwsze polecenie liczy wszystko i samo zapisuje dane dla dashboardu w `evidenc
 - Testy: test z dla dwóch odsetków, poprawka Holma. Przedziały ceny (kampanie i kanały): bootstrap po dniach.
 - Scenariusz 7–13%: przenosimy 102 tys. zł, wracający rosną jak (nowy budżet / stary) ^ elastyczność.
   Elastyczność pochodzi z dziennych wahań budżetu, a budżety rosną tu o 80–130%, więc to orientacja, nie prognoza.
-- Progi decyzji (poniżej 10 zł dołóż, powyżej 20 zł ogranicz) i hamulec 13 zł: nasza propozycja.
+- Progi decyzji (poniżej 10 zł dołóż, powyżej 20 zł ogranicz) i hamulec 11,50 zł w planie: nasza propozycja.
