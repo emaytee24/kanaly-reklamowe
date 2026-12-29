@@ -7,6 +7,7 @@ sidebar_position: 2
   import Kpi from '../../components/Kpi.svelte';
   import Ranking from '../../components/Ranking.svelte';
   import Kampanie from '../../components/Kampanie.svelte';
+  import Dokad from '../../components/Dokad.svelte';
   import Tysiac from '../../components/Tysiac.svelte';
   import { kolory, zl } from '../../components/fmt.js';
 </script>
@@ -45,24 +46,12 @@ select * from ${platformy} where nazwa like '%Android' order by cena
   <div class="card"><h3>Android</h3><p class="sub">Tu wygrywa Google, Meta jest słaba</p><Ranking data={android} scale={platformy} name=kanal value=cena /></div>
 </div>
 
-```sql scenariusz
-select case dokad when 'GOOG_AND_UAC_Installs' then 'Google, Android (instalacje)' when 'GOOG_AND_UAC_tCPA' then 'Google, Android (koszt docelowy)'
-  when 'META_IOS_Advantage' then 'Meta, iPhone „Advantage”' when 'META_IOS_Broad' then 'Meta, iPhone „szeroka”' else 'Po równo na te cztery' end nazwa,
-  dodatkowi_netto,
-  '+' || replace(proc_wiecej::varchar,'.',',') || '% więcej wracających' || coalesce(' · budżet kampanii +' || wzrost_budzetu_proc::int || '%','') opis
-from dane.scenariusz order by dodatkowi_netto desc
-```
-
-<div class="card">
-  <h3>Dokąd przenieść 102 tys. zł?</h3>
-  <p class="sub">Ile osób więcej wróciłoby w ciągu roku. To przybliżenie.</p>
-  <Ranking data={scenariusz} value=dodatkowi_netto note=opis format=num digits={0} />
-</div>
+<Dokad />
 
 <div class="card">
   <h3>Plan na 4 tygodnie</h3>
   <ol>
-    <li>Co tydzień przenosić ćwierć budżetu dwóch słabych kampanii: najpierw do Google na Androidzie, potem do Mety na iPhonie. Na papierze Meta na iPhonie daje więcej, ale pieniądze z Androida najbezpieczniej zostawić przy tych samych telefonach: nie wiemy, ilu nowych właścicieli iPhonów da się jeszcze dotrzeć.</li>
+    <li>Co tydzień przenosić ćwierć pieniędzy. Najpierw do Google, bo to te same telefony (Android). Meta na iPhonie na papierze daje więcej, ale nie wiemy, ilu nowych właścicieli iPhonów da się jeszcze dotrzeć.</li>
     <li>Zatrzymać przesuwanie, jeśli cena wracającego w kampanii przyjmującej przekroczy 13 zł (nasza propozycja hamulca: kilkanaście procent powyżej dzisiejszej średniej 11,43 zł).</li>
     <li>Wyłączyć reklamę części odbiorców dla „Apple, nasza marka” i TikToka, żeby zmierzyć jej realny wpływ.</li>
   </ol>
