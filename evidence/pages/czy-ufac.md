@@ -15,7 +15,7 @@ sidebar_position: 4
 <div class="head">
   <div class="eyebrow">Wiarygodność</div>
   <h1>Różnice między kanałami to nie przypadek, a panele sieci liczą więcej pobrań niż my</h1>
-  <p>Każda z 6 par kanałów różni się odsetkiem wracających istotnie statystycznie, a ceny wracającego też się nie pokrywają (tabela niżej). To nie dowodzi, że różnicę wywołała sama reklama: kanały docierają do różnych ludzi.</p>
+  <p>Różnice sprawdziliśmy testem statystycznym.</p>
 </div>
 
 ```sql sieci
@@ -66,6 +66,7 @@ from dane.przedzial where kampania<>'SAM_AND_Test' order by dolna
 <div class="card">
   <h3>Czego te liczby nie mówią</h3>
   <ul>
+    <li>Różnice między kanałami nie dowodzą, że to sama reklama je wywołała: kanały docierają do różnych ludzi.</li>
     <li>Mamy tylko 7 dni po instalacji i nie znamy przychodów, więc „wracający” zastępuje wartość klienta.</li>
     <li>Kanał przypisuje narzędzie pomiarowe, którego reguł nie znamy.</li>
     <li>Instalacji od 24.11 nie oceniamy pod kątem powrotu, bo nie minęło 7 dni.</li>

@@ -7,7 +7,7 @@ sidebar_position: 3
 <div class="head">
   <div class="eyebrow">Zmiany w czasie</div>
   <h1>Wydajemy 2,4 razy więcej, a wracający zdrożał tylko o 11%</h1>
-  <p>Styczeń → listopad: wydatki z 51 do 120 tys. zł, cena wracającego z 10,35 do 11,45 zł (najwyżej 12,03 zł latem). Udział Google spadł z 49% do 26%, TikTok (od marca) doszedł do 20%, Meta urosła z 34% do 40%.</p>
+  <p>Od stycznia do listopada.</p>
 </div>
 
 ```sql rok
@@ -53,6 +53,6 @@ from dane.dzienne where kanal not in ('Organic','Samsung Ads') and telefon like 
 
 <div class="card">
   <h3>Ile wydawaliśmy</h3>
-  <p class="sub">Wydatki na reklamy według kanału.</p>
+  <p class="sub">Udział Google spadł z 49% do 26%, TikTok (od marca) doszedł do 20%, Meta urosła z 34% do 40%.</p>
   <ECharts config={slupki} />
 </div>
