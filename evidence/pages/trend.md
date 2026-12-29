@@ -47,7 +47,7 @@ from dane.dzienne where kanal not in ('Organic','Samsung Ads') and telefon like 
 
 <div class="card">
   <h3>Cena wracającego miesiąc po miesiącu</h3>
-  <p class="sub">Im niżej, tym lepiej. Każdy kanał ma własny pas, a 1 zł ma wszędzie tę samą wysokość.</p>
+  <p class="sub">Im niżej, tym lepiej. Najedź na miesiąc, żeby zobaczyć ceny.</p>
   <Miesiace data={mies} />
 </div>
 
