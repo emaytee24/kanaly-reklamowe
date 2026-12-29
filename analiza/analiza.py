@@ -123,6 +123,15 @@ def plan(db):
     return [[c, uklad.count(c), round(budzet * uklad.count(c) / 4), round(100 * budzet * uklad.count(c) / 4 / k[c][0]),
              round(netto(uklad)), round(100 * netto(uklad) / razem, 1)] for c in cele if c in uklad]
 
+def symulator(db):
+    """Dane do klikanego symulatora w dashboardzie (ten sam wzór co w scenariusz i plan)."""
+    k = {r[0]: (r[1], r[2]) for r in db.execute("SELECT kampania, koszt, koszt_wracajacego FROM kampanie WHERE koszt>0")}
+    el = elastycznosc(db)
+    slabe = ["TT_AND_Spark", "META_AND_Advantage"]
+    cele = ["GOOG_AND_UAC_Installs", "GOOG_AND_UAC_tCPA", "META_IOS_Advantage", "META_IOS_Broad"]
+    return [[c, "zrodlo" if c in slabe else "cel", k[c][0], k[c][0] / k[c][1], el[c],
+             sum(a / b for a, b in k.values())] for c in slabe + cele]
+
 def przedzial_kanalow(db, powtorzen=2000):
     """Czy kanały różnią się CENĄ wracającego (nie tylko odsetkiem)? Bootstrap po dniach,
     te same wylosowane dni dla wszystkich kanałów, więc można odejmować ceny od siebie."""
@@ -193,6 +202,7 @@ def main():
     tabela("7_koszt_przedzial", ["kampania", "dni", "od", "do"], przedzial_kosztu(db))
     tabela("8_scenariusz", ["dokad", "przenoszone_PLN", "elastycznosc", "wzrost_budzetu_proc", "dodatkowi_netto", "proc_wiecej"], scenariusz(db))
     tabela("12_plan", ["kampania", "cwiartki", "kwota_PLN", "wzrost_budzetu_proc", "dodatkowi_netto", "proc_wiecej"], plan(db))
+    tabela("13_symulator", ["kampania", "rola", "koszt", "wracajacy", "elastycznosc", "wracajacy_wszyscy"], symulator(db))
 
     # sprawdzenie, czy wnioski nie zależą od przyjętej definicji wartościowego użytkownika
     zapisz(db, "9_inne_definicje", """SELECT kampania, ROUND(AVG(wraca),3) wraca, ROUND(AVG(konfiguracja),3) konfiguracja
@@ -202,7 +212,7 @@ def main():
     for kol, zrodlo in [("koszt", "SELECT SUM(cost_pln) FROM raw_spend"), ("pobrania", "SELECT COUNT(*) FROM raw_installs")]:
         assert abs(jedna(f"SELECT SUM({kol}) FROM dane_dashboardu") - jedna(zrodlo)) < 0.01, f"dashboard: nie zgadza sie {kol}"
     # dashboard czyta dokładnie te pliki, więc jedno uruchomienie odświeża też jego dane
-    for zrodlo, cel in [("10_dane_dashboardu", "dzienne"), ("6_testy", "testy"), ("8_scenariusz", "scenariusz"), ("12_plan", "plan"),
+    for zrodlo, cel in [("10_dane_dashboardu", "dzienne"), ("6_testy", "testy"), ("8_scenariusz", "scenariusz"), ("12_plan", "plan"), ("13_symulator", "symulator"),
                         ("5_sieci_vs_mmp", "sieci"), ("7_koszt_przedzial", "przedzial"),
                         ("11_kanaly_przedzial", "przedzial_kanaly")]:
         shutil.copyfile(WYNIKI / f"{zrodlo}.csv", DASHBOARD / f"{cel}.csv")

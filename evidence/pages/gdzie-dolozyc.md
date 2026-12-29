@@ -7,7 +7,7 @@ sidebar_position: 2
   import Kpi from '../../components/Kpi.svelte';
   import Ranking from '../../components/Ranking.svelte';
   import Kampanie from '../../components/Kampanie.svelte';
-  import Podzial from '../../components/Podzial.svelte';
+  import Symulator from '../../components/Symulator.svelte';
   import Tysiac from '../../components/Tysiac.svelte';
   import { kolory, zl } from '../../components/fmt.js';
 </script>
@@ -46,11 +46,11 @@ select * from ${platformy} where nazwa like '%Android' order by cena
   <div class="card"><h3>Android</h3><p class="sub">Tu wygrywa Google, Meta jest słaba</p><Ranking data={android} scale={platformy} name=kanal value=cena /></div>
 </div>
 
-```sql podzial
-select * from dane.plan order by kampania
+```sql symulacja
+select * from dane.symulator
 ```
 
-<Podzial data={podzial} />
+<Symulator data={symulacja} />
 
 <div class="card">
   <h3>Plan na 8 tygodni</h3>
