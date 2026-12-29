@@ -13,8 +13,8 @@ sidebar_position: 2
 
 <div class="head">
   <div class="eyebrow">Rekomendacja</div>
-  <h1>Przenieść pieniądze z dwóch słabych kampanii: o 7–13% więcej wracających z reklam</h1>
-  <p>„TikTok, Android” i „Meta, Android Advantage” dostały w roku 102 tys. zł (13% budżetu), w listopadzie 17 tys. zł. To szacunek, nie obietnica.</p>
+  <h1>Te same pieniądze, więcej ludzi wracających do aplikacji</h1>
+  <p>Dwie reklamy na Androidzie (TikTok i Meta „Advantage”) ściągają głównie osoby, które nie wracają. Jeśli ich pieniądze (102 tys. zł w tym roku, z czego 17 tys. w listopadzie) damy lepszym reklamom, wracających z reklam będzie o 7–13% więcej. To szacunek, nie obietnica.</p>
 </div>
 
 ```sql tysiac
