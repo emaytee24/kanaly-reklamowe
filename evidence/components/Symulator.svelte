@@ -28,12 +28,20 @@
 	$: iphone = (cw.META_IOS_Advantage ?? 0) + (cw.META_IOS_Broad ?? 0);
 	$: duzo = cele.filter((r) => (pula * (cw[r.kampania] ?? 0)) / 4 / r.koszt > 1);
 
+	// „skąd ta liczba”: zysk w lepszych reklamach minus strata po słabych
+	$: stracimy = Math.round(tracimy);
+	$: zyskamy = Math.round(wynik) + stracimy;
+	// ile razy więcej pobrań daje dwa razy większy wydatek (2 do potęgi e)
+	$: razy = cele.map((r) => 2 ** r.elastycznosc);
+	$: razyOd = razy.length ? Math.min(...razy) : 0;
+	$: razyDo = razy.length ? Math.max(...razy) : 0;
+
 	const zmien = (k, o) => (cw = { ...cw, [k]: (cw[k] ?? 0) + o });
 </script>
 
 {#if cele.length}
 <div class="card">
-	<h3>Sprawdź sam: gdzie przenieść {f(pula / 1000)} tys. zł?</h3>
+	<h3>Gdzie przenieść {f(pula / 1000)} tys. zł?</h3>
 	<p class="sub">To 4 części po {p(Math.round(pula / 400) / 10)} tys. zł. Minusem zabierz część, plusem daj ją gdzie indziej. Wynik liczy się od razu.</p>
 
 	<div class="uklad">
@@ -80,7 +88,26 @@
 	{#if duzo.length}
 		<p class="uwaga">Uwaga: budżet tej kampanii rośnie ponad dwukrotnie. Tak dużej zmiany nie mamy w danych, więc wynik jest mniej pewny.</p>
 	{/if}
-	<p class="sub">Wynik to szacunek z tegorocznych danych, już po odjęciu osób utraconych po wyłączeniu dwóch słabych reklam.</p>
+</div>
+
+<div class="card skad">
+	<h3>Skąd ta liczba?</h3>
+
+	<div class="rownanie">
+		<div class="skladnik zysk"><strong>{zostalo ? '?' : '+' + f(zyskamy)}</strong><span>osób dadzą reklamy, którym dokładamy</span></div>
+		<b aria-label="minus">−</b>
+		<div class="skladnik strata"><strong>{f(stracimy)}</strong><span>osób tracimy, wyłączając dwie słabe</span></div>
+		<b aria-label="równa się">=</b>
+		<div class="skladnik"><strong>{zostalo ? '?' : (wynik >= 0 ? '+' : '') + f(wynik)}</strong><span>więcej wracających w roku</span></div>
+	</div>
+
+	<div class="drozenie">
+		<p><b>Dokładamy ostrożnie:</b> dwa razy więcej pieniędzy to nie dwa razy więcej ludzi.</p>
+		<div class="belka"><span>wydatki</span><div><i style="width:100%"></i></div><em>2 razy więcej</em></div>
+		<div class="belka"><span>pobrania</span><div><i class="ziel" style="width:{((razyOd + razyDo) / 4) * 100}%"></i></div><em>{p(Math.round(razyOd * 10) / 10)}–{p(Math.round(razyDo * 10) / 10)} razy więcej</em></div>
+	</div>
+
+	<p class="zrodlo">Na podstawie 151 716 pobrań z reklam, styczeń–listopad 2026. To szacunek, nie obietnica: tak dużych zmian budżetu jeszcze nie testowaliśmy.</p>
 </div>
 {/if}
 
@@ -99,6 +126,19 @@
 	.wynik{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:20px;border-radius:14px;background:#000218;color:#fff}
 	.wynik strong{font-family:'Sofia Sans Extra Condensed',sans-serif;font-size:72px;line-height:1}
 	.wynik small{opacity:.75;margin-top:8px}
+	.rownanie{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:start;margin:18px 0 8px;padding-bottom:26px;border-bottom:3px solid var(--ink)}
+	.rownanie>b{font-size:44px;line-height:64px}
+	.skladnik{display:flex;flex-direction:column;gap:6px}
+	.skladnik strong{font-family:'Sofia Sans Extra Condensed',sans-serif;font-size:72px;line-height:64px;white-space:nowrap}
+	.skladnik span{font-size:14px;max-width:200px}
+	.zysk strong{color:#009a41}.strata strong{color:#f5003f}
+	.drozenie p{font-size:17px;margin:22px 0 14px}
+	.belka{display:grid;grid-template-columns:80px 1fr 130px;gap:12px;align-items:center;margin:8px 0}
+	.belka span{font-size:13px;color:var(--mute)}
+	.belka i{display:block;height:26px;background:var(--ink)}
+	.belka i.ziel{background:#009a41}
+	.belka em{font-style:normal;font-weight:800;font-size:14px}
+	.zrodlo{margin:22px 0 0;font-size:13px;color:var(--mute)}
 	.uwaga{margin:8px 0;padding:10px 14px;border-radius:10px;background:#fff0f3;color:#8a0024;font-size:14px}
-	@media (max-width:800px){.uklad{grid-template-columns:1fr}.wiersz{grid-template-columns:36px 1fr 36px}.nazwa{grid-column:1/-1}}
+	@media (max-width:800px){.rownanie{grid-template-columns:1fr;gap:6px}.rownanie>b{line-height:32px;font-size:32px}.belka{grid-template-columns:64px 1fr;}.belka em{grid-column:2}.uklad{grid-template-columns:1fr}.wiersz{grid-template-columns:36px 1fr 36px}.nazwa{grid-column:1/-1}}
 </style>

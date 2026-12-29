@@ -52,12 +52,3 @@ select * from dane.symulator
 
 <Symulator data={symulacja} />
 
-<div class="card">
-  <h3>Plan na 8 tygodni</h3>
-  <ol>
-    <li>Co 2 tygodnie przenosić ćwierć pieniędzy słabych kampanii (dziś to ok. 17 tys. zł miesięcznie). Częściej się nie da: na to, czy ktoś wraca, czekamy 7 dni.</li>
-    <li>Kroki 1 i 2 do Google na Androidzie (po jednym na kampanię), kroki 3 i 4 do Mety na iPhonie „Advantage”.</li>
-    <li>Cofnąć ostatni krok, jeśli wracający w kampanii, która dostała pieniądze, kosztuje ponad 11,50 zł. W żadnym pełnym tygodniu tego roku Google ani Meta na iPhonie nie przekroczyły 11 zł.</li>
-    <li>Osobno: wyłączyć reklamę części odbiorców dla „Apple, nasza marka” i TikToka na iPhonie, żeby zmierzyć jej realny wpływ.</li>
-  </ol>
-</div>
