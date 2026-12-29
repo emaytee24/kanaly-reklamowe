@@ -3,7 +3,7 @@ Tylko biblioteka standardowa Pythona (3.9+)."""
 import csv, math, random, shutil, sqlite3, sys
 from collections import defaultdict
 from datetime import datetime
-from itertools import combinations
+from itertools import combinations, combinations_with_replacement
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -103,6 +103,26 @@ def scenariusz(db):
     wynik.append(["po_rowno", round(budzet), "", "", round(netto), round(100 * netto / razem, 1)])
     return wynik
 
+def plan(db):
+    """Cztery ćwiartki przenoszonych pieniędzy: sprawdzamy wszystkie układy, w których połowa zostaje
+    na Androidzie, a połowa idzie na iPhona, i bierzemy ten z największą liczbą wracających."""
+    k = {r[0]: (r[1], r[2]) for r in db.execute("SELECT kampania, koszt, koszt_wracajacego FROM kampanie WHERE koszt>0")}
+    el = elastycznosc(db)
+    slabe = ["TT_AND_Spark", "META_AND_Advantage"]
+    budzet = sum(k[s][0] for s in slabe)
+    tracimy = sum(k[s][0] / k[s][1] for s in slabe)
+    razem = sum(c / a for c, a in k.values())
+    cele = ["GOOG_AND_UAC_Installs", "GOOG_AND_UAC_tCPA", "META_IOS_Advantage", "META_IOS_Broad"]
+
+    def netto(uklad):
+        return sum(k[c][0] / k[c][1] * ((1 + budzet * uklad.count(c) / 4 / k[c][0]) ** el[c] - 1)
+                   for c in set(uklad)) - tracimy
+
+    pol_na_pol = [u for u in combinations_with_replacement(cele, 4) if sum(c.startswith("GOOG") for c in u) == 2]
+    uklad = max(pol_na_pol, key=netto)
+    return [[c, uklad.count(c), round(budzet * uklad.count(c) / 4), round(100 * budzet * uklad.count(c) / 4 / k[c][0]),
+             round(netto(uklad)), round(100 * netto(uklad) / razem, 1)] for c in cele if c in uklad]
+
 def przedzial_kanalow(db, powtorzen=2000):
     """Czy kanały różnią się CENĄ wracającego (nie tylko odsetkiem)? Bootstrap po dniach,
     te same wylosowane dni dla wszystkich kanałów, więc można odejmować ceny od siebie."""
@@ -172,6 +192,7 @@ def main():
     tabela("6_testy", ["porownanie", "A", "B", "roznica_pp", "od", "do", "p_po_poprawce", "istotne"], testy)
     tabela("7_koszt_przedzial", ["kampania", "dni", "od", "do"], przedzial_kosztu(db))
     tabela("8_scenariusz", ["dokad", "przenoszone_PLN", "elastycznosc", "wzrost_budzetu_proc", "dodatkowi_netto", "proc_wiecej"], scenariusz(db))
+    tabela("12_plan", ["kampania", "cwiartki", "kwota_PLN", "wzrost_budzetu_proc", "dodatkowi_netto", "proc_wiecej"], plan(db))
 
     # sprawdzenie, czy wnioski nie zależą od przyjętej definicji wartościowego użytkownika
     zapisz(db, "9_inne_definicje", """SELECT kampania, ROUND(AVG(wraca),3) wraca, ROUND(AVG(konfiguracja),3) konfiguracja
@@ -181,7 +202,7 @@ def main():
     for kol, zrodlo in [("koszt", "SELECT SUM(cost_pln) FROM raw_spend"), ("pobrania", "SELECT COUNT(*) FROM raw_installs")]:
         assert abs(jedna(f"SELECT SUM({kol}) FROM dane_dashboardu") - jedna(zrodlo)) < 0.01, f"dashboard: nie zgadza sie {kol}"
     # dashboard czyta dokładnie te pliki, więc jedno uruchomienie odświeża też jego dane
-    for zrodlo, cel in [("10_dane_dashboardu", "dzienne"), ("6_testy", "testy"), ("8_scenariusz", "scenariusz"),
+    for zrodlo, cel in [("10_dane_dashboardu", "dzienne"), ("6_testy", "testy"), ("8_scenariusz", "scenariusz"), ("12_plan", "plan"),
                         ("5_sieci_vs_mmp", "sieci"), ("7_koszt_przedzial", "przedzial"),
                         ("11_kanaly_przedzial", "przedzial_kanaly")]:
         shutil.copyfile(WYNIKI / f"{zrodlo}.csv", DASHBOARD / f"{cel}.csv")
