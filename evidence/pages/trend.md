@@ -17,11 +17,7 @@ from dane.dzienne where kanal not in ('Organic','Samsung Ads') group by 1 order 
 
 <RokObraz data={rok} />
 
-<Dropdown name=telefon_trend title="Telefon" defaultValue="%">
-  <DropdownOption value="%" valueLabel="wszystkie" />
-  <DropdownOption value="iOS" valueLabel="iPhone" />
-  <DropdownOption value="Android" valueLabel="Android" />
-</Dropdown>
+<Wybor name=telefon_trend title="Telefon" wszystkie opcje={[['iOS','iPhone'],['Android','Android']]} />
 
 ```sql mies
 select month(data::date) nr, kanal, (sum(koszt)/nullif(sum(pobrania_platne),0)) / nullif(sum(wracajacy_platne)/nullif(sum(oceniani_platne),0),0) cena, sum(koszt) koszt
@@ -30,6 +26,7 @@ from dane.dzienne where kanal not in ('Organic','Samsung Ads') and telefon like 
 
 <script>
   import { kolory } from '../../components/fmt.js';
+  import Wybor from '../../components/Wybor.svelte';
   import RokObraz from '../../components/RokObraz.svelte';
   const MIES = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis'];
   const KANALY = ['Meta Ads','Google Ads','Apple Ads','TikTok Ads'];

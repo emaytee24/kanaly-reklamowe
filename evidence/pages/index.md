@@ -7,6 +7,7 @@ sidebar_position: 1
   import Kpi from '../components/Kpi.svelte';
   import Ranking from '../components/Ranking.svelte';
   import Kampanie from '../components/Kampanie.svelte';
+  import Wybor from '../components/Wybor.svelte';
   import Ludziki from '../components/Ludziki.svelte';
   import { kolory, zl } from '../components/fmt.js';
 </script>
@@ -37,19 +38,11 @@ select distinct kanal from dane.dzienne where kanal not in ('Organic','Samsung A
 select distinct kampania from dane.dzienne where kanal not in ('Organic','Samsung Ads') and kanal like '${inputs.kanal.value}' order by kampania
 ```
 
-<Dropdown name=od title="Od" data={miesiace} value=nr label=nazwa order=nr defaultValue={1} />
-<Dropdown name=do title="Do" data={miesiace} value=nr label=nazwa order=nr defaultValue={11} />
-<Dropdown name=telefon title="Telefon" defaultValue="%">
-  <DropdownOption value="%" valueLabel="wszystkie" />
-  <DropdownOption value="iOS" valueLabel="iPhone" />
-  <DropdownOption value="Android" valueLabel="Android" />
-</Dropdown>
-<Dropdown name=kanal title="Kanał" data={lista_kanalow} value=kanal defaultValue="%">
-  <DropdownOption value="%" valueLabel="wszystkie" />
-</Dropdown>
-<Dropdown name=kampania title="Kampania" data={lista_kampanii} value=kampania defaultValue="%">
-  <DropdownOption value="%" valueLabel="wszystkie" />
-</Dropdown>
+<Wybor name=od title="Od" data={miesiace} value=nr label=nazwa defaultValue={1} />
+<Wybor name=do title="Do" data={miesiace} value=nr label=nazwa defaultValue={11} />
+<Wybor name=telefon title="Telefon" wszystkie opcje={[['iOS','iPhone'],['Android','Android']]} />
+<Wybor name=kanal title="Kanał" wszystkie data={lista_kanalow} value=kanal />
+<Wybor name=kampania title="Kampania" wszystkie data={lista_kampanii} value=kampania />
 
 ```sql suma
 select sum(koszt) koszt, sum(pobrania) pobrania,
