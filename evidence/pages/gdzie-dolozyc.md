@@ -42,7 +42,7 @@ select * from ${platformy} where nazwa like '%Android' order by cena
 ```
 
 <div class="two">
-  <div class="card"><h3>iPhone</h3><p class="sub">Tu wygrywa Meta. Ta sama skala co obok.</p><Ranking data={iphone} scale={platformy} name=kanal value=cena /></div>
+  <div class="card"><h3>iPhone</h3><p class="sub">Tu wygrywa Meta. Oba telefony w tej samej skali.</p><Ranking data={iphone} scale={platformy} name=kanal value=cena /></div>
   <div class="card"><h3>Android</h3><p class="sub">Tu wygrywa Google, Meta jest słaba</p><Ranking data={android} scale={platformy} name=kanal value=cena /></div>
 </div>
 

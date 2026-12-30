@@ -55,7 +55,7 @@ from dane.dzienne where month(data::date) between ${inputs.od.value} and ${input
 <div class="kpis">
   <Kpi hero label="Cena wracającego" value={suma[0]?.cena} format=zl digits={2} />
   <Kpi label="Wydatki" value={suma[0]?.koszt} format=zl />
-  <Kpi label="Pobrania" value={suma[0]?.pobrania} note="razem z bezpłatnymi" />
+  <Kpi label="Pobrania" value={suma[0]?.pobrania} note="w tym bezpłatne (cena: tylko płatne)" />
   <Kpi label="Cena pobrania" value={suma[0]?.cena_pobrania} format=zl digits={2} />
   <Kpi label="Wraca" value={suma[0]?.wraca} format=pct />
 </div>
@@ -86,6 +86,6 @@ group by kanal, kampania having sum(oceniani_platne)>0 order by cena
 
 <div class="card">
   <h3>Kampanie: gdzie dołożyć, a gdzie ograniczyć</h3>
-  <p class="sub">*Decyzja wynika z ceny wracającego w całym roku i nie zmienia się po filtrowaniu: poniżej 10 zł dołóż, 10–20 zł sprawdź, powyżej 20 zł ogranicz. „Apple, nasza marka” trzymamy mimo 10,76 zł, bo to głównie osoby, które już nas szukają. Progi to nasza propozycja.</p>
+  <p class="sub">*Decyzja wynika z ceny wracającego w całym roku i nie zmienia się po filtrowaniu: poniżej 10 zł dołóż, 10–20 zł sprawdź, powyżej 20 zł ogranicz. „Apple, nasza marka” trzymamy mimo 10,76 zł, bo to głównie osoby, które już nas szukają. Progi to nasza propozycja. „Dołóż” dostają cztery kampanie; w pierwszym podziale pieniędzy proponujemy trzy z nich.</p>
   <Kampanie data={kampanie} />
 </div>
