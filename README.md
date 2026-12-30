@@ -8,6 +8,7 @@
 | Kod: od CSV do liczb (Python + SQL) | `analiza/` |
 | Dashboard (Evidence: SQL + Markdown) | `evidence/` |
 | Jak korzystałem z AI | `AI.md` |
+| Rekomendacje (1 strona) | `Rekomendacje.pdf` w załączniku maila |
 
 ## Jak odtworzyć
     python3 analiza/analiza.py "<folder z CSV>"     # Python 3.9+, bez dodatkowych bibliotek

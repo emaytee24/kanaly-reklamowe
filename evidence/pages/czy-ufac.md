@@ -58,10 +58,10 @@ from dane.przedzial where kampania<>'SAM_AND_Test' order by dolna
 <div class="card">
   <h3>Czego te liczby nie mówią</h3>
   <ul>
-    <li>Różnice między kanałami nie dowodzą, że to sama reklama je wywołała: kanały docierają do różnych ludzi.</li>
-    <li>Mamy tylko 7 dni po instalacji i nie znamy przychodów, więc „wracający” zastępuje wartość klienta.</li>
-    <li>Kanał przypisuje narzędzie pomiarowe, którego reguł nie znamy.</li>
-    <li>Instalacji od 24.11 nie oceniamy pod kątem powrotu, bo nie minęło 7 dni.</li>
-    <li>Android, 10–23.08: dużo mniej osób ukończyło pierwsze ekrany, choć potem korzystały podobnie. Do sprawdzenia przez zespół aplikacji.</li>
+    <li>Widzimy, skąd przychodzą ludzie, którzy wracają. Nie wiemy, ilu z nich przyszłoby i bez reklamy. To pokaże dopiero test z wyłączeniem.</li>
+    <li>Patrzymy na pierwszy tydzień i nie mamy przychodów. Ktoś, kto wraca, nie musi jeszcze na nas zarabiać.</li>
+    <li>Instalacje przypisuje kanałom nasze narzędzie pomiarowe. Warto wiedzieć, według jakich zasad, bo dziś tego nie wiemy.</li>
+    <li>Ludzie od 24 listopada nie mieli jeszcze pełnego tygodnia, więc powrotów u nich nie liczymy.</li>
+    <li>10–23 sierpnia na Androidzie dużo mniej osób przeszło ekrany powitalne, a mimo to korzystały z aplikacji podobnie. Zespół aplikacji powinien to sprawdzić.</li>
   </ul>
 </div>
