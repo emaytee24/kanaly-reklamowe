@@ -19,11 +19,6 @@ poprawki to, co nie przekonywało. AI było moim wykonawcą: pisało kod i pierw
 - przegląd danych, propozycja definicji „wracającego użytkownika”, teksty,
 - dashboard (Evidence: SQL + Markdown, własne komponenty wykresów).
 
-**Czego się nauczyłem o pracy z AI**
-AI potrafi brzmieć pewnie i się mylić. W jednej wersji napisało, że cena wracającego w ciągu roku „się nie
-pogorszyła”, a wzrosła o 11%. Pierwszy próg bezpieczeństwa w planie (13 zł) był zbyt luźny i spadł do 11,50 zł.
-Dlatego dopytuję i każę sprawdzać twierdzenia na danych.
-
 **Jak sprawdzić liczby**
 Kod uruchamia się od surowych plików i sam kontroluje, że łączenie nie gubi instalacji ani wydatków.
 Dashboard czyta pliki wyliczone przez `analiza.py`.
