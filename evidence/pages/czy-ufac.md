@@ -58,10 +58,12 @@ from dane.przedzial where kampania<>'SAM_AND_Test' order by dolna
 <div class="card">
   <h3>Czego te liczby nie mówią</h3>
   <ul>
-    <li>Widzimy, skąd przychodzą ludzie, którzy wracają. Nie wiemy, ilu z nich przyszłoby i bez reklamy. To pokaże dopiero test z wyłączeniem.</li>
-    <li>Patrzymy na pierwszy tydzień i nie mamy przychodów. Ktoś, kto wraca, nie musi jeszcze na nas zarabiać.</li>
-    <li>Instalacje przypisuje kanałom nasze narzędzie pomiarowe. Warto wiedzieć, według jakich zasad, bo dziś tego nie wiemy.</li>
-    <li>Ludzie od 24 listopada nie mieli jeszcze pełnego tygodnia, więc powrotów u nich nie liczymy.</li>
-    <li>10–23 sierpnia na Androidzie dużo mniej osób przeszło ekrany powitalne, a mimo to korzystały z aplikacji podobnie. Zespół aplikacji powinien to sprawdzić.</li>
+    <li><b>Ostatnie 7 dni jest przycięte.</b> Instalacje od 24.11 nie miały pełnego tygodnia, więc nie liczymy u nich powrotów. Do kosztów i pobrań wchodzą normalnie.</li>
+    <li><b>Grudnia nie ma w danych</b> i nie ma przychodów. „Wracający” to wyszukanie albo otwarcie treści między 24 godziną a 7 dniem.</li>
+    <li><b>187 instalacji ma pusty identyfikator</b> (000000). Nie da się ich połączyć ze zdarzeniami, więc zostają w kosztach, bez oceny powrotu.</li>
+    <li><b>Dane czyściliśmy:</b> usunęliśmy 29 602 kopie zdarzeń i 56 kopii zgłoszeń sieci, pominęliśmy 5 276 zdarzeń bez identyfikatora. Godziny przeliczyliśmy z UTC na czas polski.</li>
+    <li><b>Atrybucja to czarna skrzynka:</b> nie znamy reguł, według których narzędzie pomiarowe przypisuje instalację do kanału.</li>
+    <li><b>To nie test:</b> nie wiemy, ilu z tych ludzi przyszłoby bez reklamy.</li>
+    <li><b>Android, 10–23.08:</b> dużo mniej osób przeszło ekrany powitalne, choć korzystały podobnie. Do sprawdzenia przez zespół aplikacji.</li>
   </ul>
 </div>
