@@ -39,5 +39,5 @@ Pierwsze polecenie liczy wszystko i samo zapisuje dane dla dashboardu w `evidenc
 - Reguł atrybucji MMP nie znamy.
 - Testy: test z dla dwóch odsetków, poprawka Holma. Przedziały ceny (kampanie i kanały): bootstrap po dniach.
 - Plan ok. 11%: z układów czterech ćwiartek (połowa na Androidzie, połowa na iPhonie) bierzemy najlepszy w symulacji (`plan` w analiza.py). Warianty z jedną kampanią (7–13%) są w `8_scenariusz`. Przenosimy 102 tys. zł, wracający rosną jak (nowy budżet / stary) ^ elastyczność.
-  Elastyczność pochodzi z dziennych wahań budżetu, a budżety rosną tu o 80–130%, więc to orientacja, nie prognoza.
+  Elastyczność pochodzi z dziennych wahań budżetu, a w wariantach z jedną kampanią budżety rosną o 80–130% (w planie o 28–67%), więc to orientacja, nie prognoza.
 - Progi decyzji (poniżej 10 zł dołóż, powyżej 20 zł ogranicz) i hamulec 11,50 zł w planie: nasza propozycja.
