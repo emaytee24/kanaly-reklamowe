@@ -215,8 +215,9 @@ def main():
     for zrodlo, cel in [("10_dane_dashboardu", "dzienne"), ("6_testy", "testy"), ("8_scenariusz", "scenariusz"), ("12_plan", "plan"), ("13_symulator", "symulator"),
                         ("5_sieci_vs_mmp", "sieci"), ("7_koszt_przedzial", "przedzial"),
                         ("11_kanaly_przedzial", "przedzial_kanaly")]:
-        shutil.copyfile(WYNIKI / f"{zrodlo}.csv", DASHBOARD / f"{cel}.csv")
-    print("Gotowe. Wyniki w", WYNIKI, "i w", DASHBOARD)
+        if DASHBOARD.is_dir():  # w paczce z samym kodem dashboardu nie ma
+            shutil.copyfile(WYNIKI / f"{zrodlo}.csv", DASHBOARD / f"{cel}.csv")
+    print("Gotowe. Wyniki w", WYNIKI)
 
 if __name__ == "__main__":
     main()
